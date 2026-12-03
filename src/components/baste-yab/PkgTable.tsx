@@ -166,15 +166,15 @@ export function PkgTable({
                   <div className="mt-1.5 space-y-1">
                     {r.portalOnly && (
                       <div
-                        className="flex flex-col gap-0.5 rounded-md border px-2 py-1 text-[10.5px] leading-4"
+                        className="inline-flex max-w-full flex-col gap-0.5 rounded-md border px-2 py-1 text-[10.5px] leading-4"
                         style={accentBadgeStyle(r.providerAccent, dark)}
                       >
                         <span className="inline-flex items-center gap-1 font-semibold">
-                          <Smartphone className="h-2.5 w-2.5 shrink-0" />
+                          <Smartphone className="h-3 w-3 shrink-0" />
                           <span>{r.portalLabel ?? "فروش فقط از اپ اپراتور"}</span>
                         </span>
                         <span className="inline-flex items-start gap-1 text-[10px] opacity-90">
-                          <Info className="mt-0.5 h-2.5 w-2.5 shrink-0" />
+                          <Info className="mt-0.5 h-3 w-3 shrink-0" />
                           <span>{r.portalNote ?? PORTAL_AVAILABILITY_NOTE}</span>
                         </span>
                       </div>
@@ -397,20 +397,19 @@ export function PkgTable({
 
                     {r.portalOnly && (
                       <div className="mt-1.5">
-                        <span
-                          className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-md border px-2 py-0.5 text-[11.5px]"
+                        <div
+                          className="inline-flex max-w-full flex-col gap-0.5 rounded-md border px-2.5 py-1 text-[11px] leading-4"
                           style={accentBadgeStyle(r.providerAccent, dark)}
                         >
                           <span className="inline-flex items-center gap-1 font-semibold">
                             <Smartphone className="h-3 w-3 shrink-0" />
                             <span>{r.portalLabel ?? "فروش فقط از اپ اپراتور"}</span>
                           </span>
-                          <span aria-hidden="true" className="opacity-35">|</span>
-                          <span className="inline-flex items-center gap-1 opacity-90">
-                            <Info className="h-3 w-3 shrink-0" />
+                          <span className="inline-flex items-start gap-1 text-[10.5px] opacity-90">
+                            <Info className="mt-0.5 h-3 w-3 shrink-0" />
                             <span>{r.portalNote ?? PORTAL_AVAILABILITY_NOTE}</span>
                           </span>
-                        </span>
+                        </div>
                       </div>
                     )}
 
