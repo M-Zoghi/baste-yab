@@ -305,16 +305,31 @@ export function allPackages(opts?: { samantelFriday?: boolean }): DerivedPkg[] {
       let pkgNote = p.note;
 
       if (
-        opts?.samantelFriday &&
         e.key === "samantel" &&
         SAMANTEL_FRIDAY_DISCOUNT_IDS.has(p.id) &&
-        p.discountPct == null &&
         p.price > 0
       ) {
-        pkgOldPrice = p.oldPrice && p.oldPrice > p.price ? p.oldPrice : p.price;
-        pkgPrice = Math.round(p.price * (1 - SAMANTEL_FRIDAY_DISCOUNT_PCT / 100));
-        pkgDiscountPct = SAMANTEL_FRIDAY_DISCOUNT_PCT;
-        pkgNote = p.note ? `${p.note} · ${SAMANTEL_FRIDAY_NOTE}` : SAMANTEL_FRIDAY_NOTE;
+        if (opts?.samantelFriday) {
+          if (p.discountPct == null) {
+            pkgOldPrice = p.oldPrice && p.oldPrice > p.price ? p.oldPrice : p.price;
+            pkgPrice = Math.round(p.price * (1 - SAMANTEL_FRIDAY_DISCOUNT_PCT / 100));
+            pkgDiscountPct = SAMANTEL_FRIDAY_DISCOUNT_PCT;
+            pkgNote = p.note ? `${p.note} · ${SAMANTEL_FRIDAY_NOTE}` : SAMANTEL_FRIDAY_NOTE;
+          } else if (p.discountPct === SAMANTEL_FRIDAY_DISCOUNT_PCT && p.oldPrice != null) {
+            pkgNote = p.note
+              ? (p.note.includes(SAMANTEL_FRIDAY_NOTE) ? p.note : `${p.note} · ${SAMANTEL_FRIDAY_NOTE}`)
+              : SAMANTEL_FRIDAY_NOTE;
+          }
+        } else if (
+          p.discountPct === SAMANTEL_FRIDAY_DISCOUNT_PCT &&
+          p.oldPrice != null &&
+          p.oldPrice > p.price &&
+          isTehranFriday(new Date(e.doc.source.fetchedAt))
+        ) {
+          pkgPrice = p.oldPrice;
+          pkgOldPrice = null;
+          pkgDiscountPct = null;
+        }
       }
 
       const text = `${p.title} ${pkgNote ?? ""} ${p.group ?? ""}`;
