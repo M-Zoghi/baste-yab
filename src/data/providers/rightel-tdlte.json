@@ -16,7 +16,7 @@
   "source": {
     "kind": "api",
     "endpoint": "GET portal-api.rightel.ir/…/web-site/purchasable-package (با توکن ناشناس website) — دسته‌ی «بسته مودم» (سیم‌کارت دیتا)",
-    "fetchedAt": "2026-11-28T09:38:03.296Z"
+    "fetchedAt": "2026-12-03T22:54:02.268Z"
   },
   "prices": {
     "unit": "toman",
@@ -34,7 +34,7 @@
       "oldPrice": null,
       "discountPct": null,
       "group": null,
-      "regulatoryCode": null,
+      "regulatoryCode": "535446269013",
       "ussd": null,
       "note": "ویژه سیم‌کارت دیتا/مودم رایتل"
     },
@@ -48,7 +48,7 @@
       "oldPrice": null,
       "discountPct": null,
       "group": null,
-      "regulatoryCode": null,
+      "regulatoryCode": "535446269011",
       "ussd": null,
       "note": "ویژه سیم‌کارت دیتا/مودم رایتل"
     },
@@ -62,7 +62,7 @@
       "oldPrice": null,
       "discountPct": null,
       "group": null,
-      "regulatoryCode": null,
+      "regulatoryCode": "535446269005",
       "ussd": null,
       "note": "ویژه سیم‌کارت دیتا/مودم رایتل"
     },
@@ -76,7 +76,7 @@
       "oldPrice": null,
       "discountPct": null,
       "group": null,
-      "regulatoryCode": null,
+      "regulatoryCode": "535446269006",
       "ussd": null,
       "note": "ویژه سیم‌کارت دیتا/مودم رایتل"
     },
@@ -90,7 +90,7 @@
       "oldPrice": null,
       "discountPct": null,
       "group": null,
-      "regulatoryCode": null,
+      "regulatoryCode": "535446269009",
       "ussd": null,
       "note": "ویژه سیم‌کارت دیتا/مودم رایتل"
     },
@@ -104,7 +104,7 @@
       "oldPrice": null,
       "discountPct": null,
       "group": null,
-      "regulatoryCode": null,
+      "regulatoryCode": "535446269012",
       "ussd": null,
       "note": "ویژه سیم‌کارت دیتا/مودم رایتل"
     },
@@ -118,7 +118,7 @@
       "oldPrice": null,
       "discountPct": null,
       "group": null,
-      "regulatoryCode": null,
+      "regulatoryCode": "535446269004",
       "ussd": null,
       "note": "ویژه سیم‌کارت دیتا/مودم رایتل"
     },
@@ -146,7 +146,7 @@
       "oldPrice": null,
       "discountPct": null,
       "group": null,
-      "regulatoryCode": null,
+      "regulatoryCode": "535446269008",
       "ussd": null,
       "note": "ویژه سیم‌کارت دیتا/مودم رایتل"
     },
@@ -202,7 +202,7 @@
       "oldPrice": null,
       "discountPct": null,
       "group": null,
-      "regulatoryCode": null,
+      "regulatoryCode": "535446269003",
       "ussd": null,
       "note": "ویژه سیم‌کارت دیتا/مودم رایتل"
     }
