@@ -187,7 +187,7 @@ export const ENTRIES: Entry[] = [
     site: "https://www.irancell.ir", buyUrl: "https://irancell.ir/o/1001/mobile-internet-packages",
     status: "live", doc: DOCS.irancell,
     updateMode: "hybrid",
-    updateNote: "ادغام وب‌سایت + اپ ایرانسل‌من (۸۸ بسته): سایت خودکار روزانه · اپ دستی از ایران",
+    updateNote: "ادغام وب‌سایت + اپ ایرانسل‌من (۸۸ بسته): سایت خودکار روزانه · اپ دستی با HAR (نیازمند ورود)",
   },
   {
     key: "rightel", nameFa: "رایتل", nameEn: "Rightel", category: "mobile",

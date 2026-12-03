@@ -107,7 +107,8 @@
  *    ON TOP of the mobile web catalog, the my.irancell.ir app/portal sells
  *    EXTRA packs (discounted ۲–۷صبح/۶–۱۲ windows, app-only sizes, hourly,
  *    فوتبالی پلاس, جونیور). Its catalog API needs a logged-in Bearer token
- *    (401 otherwise) → portal part refreshes from a HAR captured inside Iran:
+ *    (401 otherwise — host itself is reachable outside Iran) → portal part
+ *    refreshes from a logged-in HAR captured from anywhere:
  *      node update/fetch-providers.mjs --only irancell --input my.irancell.ir.har
  *    and portal-only packs (stamped portalOnly:true + buyUrl → my.irancell.ir)
  *    ride along on every automatic web refresh. The app catalog is
@@ -154,7 +155,7 @@
  *          («آپتل من» portal: exclusives → packages, gift → samples; the
  *           public catalog still live-fetches — a www.aptel.ir HAR feeds it too)
  *        node update/fetch-providers.mjs --only irancell --input my.irancell.ir.har
- *          [--fetched-at 2026-11-15T10:41:55Z]  (portal refresh from Iran;
+ *          [--fetched-at 2026-11-15T10:41:55Z]  (logged-in portal refresh;
  *           web part still live-fetches — or stale-keeps — automatically)
  *        node update/fetch-providers.mjs --only mci --input my.mci.ir.har
  *          (portal/shop HAR refresh — works from anywhere; the my.mci.ir
@@ -1509,9 +1510,10 @@ async function fetchMci() {
    sizes (2–5.5GB short packs, 30–50GB long packs), hourly (۶۰/۱۸۰ دقیقه)
    packs, فوتبالی پلاس and جونیور combos. Its catalog API
    (GET my.irancell.ir/api/catalog/v2/offers?type=data&category=normal
-    + /api/catalog/v2/offers/promo) answers 401 without a logged-in
-   Authorization header (Chrome strips that value from HAR exports), so the
-   portal part refreshes ONLY from a HAR captured inside Iran:
+    + /api/catalog/v2/offers/promo) is reachable from outside Iran, but answers
+   401 without a logged-in Authorization header (Chrome strips that value from
+   HAR exports), so the portal part refreshes from a logged-in HAR (captured
+   from anywhere):
      node update/fetch-providers.mjs --only irancell --input my.irancell.ir.har
    The offers payload itself is a plain package catalog (no personal data —
    account/subscription endpoints in the same HAR are never read); prices are
@@ -1846,7 +1848,7 @@ async function fetchIrancell() {
     portal = { fetchedAt: portalFromInput.fetchedAt || fetchedAt, ...irancellPortalPacks(portalFromInput.offers) };
     if (!portal.packages.length) throw new Error('portal HAR parsed but yielded no data packages');
   } else if (prevPortalPacks.length) {
-    console.log(`• irancell: kept my.irancell.ir portal capture${prevPortalAt ? ` from ${prevPortalAt.slice(0, 10)}` : ''} (portal API needs login — refresh with --input <my.irancell.ir.har> from inside Iran)`);
+    console.log(`• irancell: kept my.irancell.ir portal capture${prevPortalAt ? ` from ${prevPortalAt.slice(0, 10)}` : ''} (portal API needs login — refresh with --input <my.irancell.ir.har>)`);
   }
 
   /* merge: web first, then portal packs the web doesn't already sell
@@ -1906,7 +1908,7 @@ async function fetchIrancell() {
     },
     source: {
       kind: web.kind,
-      endpoint: 'ادغام دو منبع: کاتالوگ عمومی irancell.ir/e/products (خودکار) + اپلیکیشن ایرانسل‌من my.irancell.ir (فقط HAR از داخل ایران)',
+      endpoint: 'ادغام دو منبع: کاتالوگ عمومی irancell.ir/e/products (خودکار) + اپلیکیشن ایرانسل‌من my.irancell.ir (فقط HAR، نیازمند ورود)',
       fetchedAt: fetchedAtAll,
       parts: {
         web: {
@@ -1918,7 +1920,7 @@ async function fetchIrancell() {
           ? {
             portal: {
               kind: 'har',
-              endpoint: 'GET my.irancell.ir/api/catalog/v2/offers (normal + promo) — کاتالوگ اپ ایرانسل‌من؛ API نیازمند ورود، بروزرسانی فقط با HAR از داخل ایران',
+              endpoint: 'GET my.irancell.ir/api/catalog/v2/offers (normal + promo) — کاتالوگ اپ ایرانسل‌من؛ API از خارج ایران در دسترس است ولی نیازمند توکن ورود است (بروزرسانی با HAR)',
               fetchedAt: portalAt,
             },
           }

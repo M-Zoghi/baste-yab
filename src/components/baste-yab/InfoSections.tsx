@@ -28,8 +28,8 @@ import {
 
 const MODE_LABEL: Record<UpdateMode, string> = {
   auto: "خودکار روزانه",
-  hybrid: "ترکیبی (بخشی خودکار + بخشی دستی از ایران)",
-  manual: "نیازمند بروزرسانی دستی از ایران",
+  hybrid: "ترکیبی (بخشی خودکار + بخشی دستی)",
+  manual: "نیازمند بروزرسانی از داخل ایران",
 };
 
 const PART_LABEL: Record<string, string> = {
@@ -311,18 +311,19 @@ export function ProviderSourcesSection({ mounted }: { mounted: boolean }) {
           <p className="mt-1 text-xs leading-6 text-muted-foreground">
             <strong className="text-foreground">سامانتل</strong>، بخش عمومی{" "}
             <strong className="text-foreground">آپتل</strong>، وب‌سایت{" "}
-            <strong className="text-foreground">ایرانسل</strong> و{" "}
-            <strong className="text-foreground">ایرانسل (ثابت / TD-LTE)</strong> هر روز به‌طور{" "}
+            <strong className="text-foreground">ایرانسل</strong>،{" "}
+            <strong className="text-foreground">ایرانسل (ثابت / TD-LTE)</strong> و صفحه‌ی جایگزین{" "}
+            <strong className="text-foreground">همراه اول</strong> هر روز به‌طور{" "}
             <strong className="text-primary">خودکار</strong> در GitHub Actions بروزرسانی می‌شوند
             (زمان دقیق آخرین برداشت روی کارت هر اپراتور درج شده است).{" "}
-            <strong className="text-foreground">رایتل (همراه و مودم)</strong>،{" "}
-            <strong className="text-foreground">همراه اول</strong>، بخش اپ{" "}
-            <strong className="text-foreground">ایرانسل من</strong> و بخش اپ{" "}
-            <strong className="text-foreground">آپتل من</strong> نیازمند{" "}
-            <strong className="text-amber-600 dark:text-amber-400">
-              بروزرسانی دستی یا فایل HAR
-            </strong>{" "}
-            هستند.
+            <strong className="text-foreground">فروشگاه و پنل همراه اول</strong> و{" "}
+            <strong className="text-foreground">رایتل (همراه و مودم)</strong> از خارج ایران مسدودند و
+            از داخل ایران (یا با HAR) تازه می‌شوند؛ بخش اپ{" "}
+            <strong className="text-foreground">ایرانسل من</strong> و{" "}
+            <strong className="text-foreground">آپتل من</strong> مسدودیت جغرافیایی ندارند اما
+            به‌دلیل نیاز به ورود به حساب کاربری با{" "}
+            <strong className="text-amber-600 dark:text-amber-400">فایل HAR</strong> بروزرسانی
+            می‌شوند.
           </p>
         </div>
       </div>
@@ -332,7 +333,7 @@ export function ProviderSourcesSection({ mounted }: { mounted: boolean }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-bold text-foreground">
             <Terminal className="h-4 w-4 text-primary" />
-            <span>بروزرسانی آسان اپراتورهای داخل ایران (از روی سیستم شخصی در ایران)</span>
+            <span>بروزرسانی آسان اپراتورهای مسدود از داخل ایران</span>
           </div>
           <a
             href="https://github.com/M-Zoghi/baste-yab/blob/main/DATA.md"
@@ -347,13 +348,15 @@ export function ProviderSourcesSection({ mounted }: { mounted: boolean }) {
         <p className="mt-1.5 text-xs leading-6 text-muted-foreground">
           داخل پوشه‌ی پروژه (پیشنهاد: کلون‌شده با{" "}
           <code dir="ltr" className="font-mono text-foreground">git clone</code> نه فایل ZIP) این
-          دستور را اجرا کنید تا{" "}
-          <strong className="text-foreground">فروشگاه همراه اول</strong>،{" "}
-          <strong className="text-foreground">ایرانسل</strong> و{" "}
+          دستور را از داخل ایران اجرا کنید تا{" "}
+          <strong className="text-foreground">فروشگاه و پنل همراه اول (همراه و مودم)</strong>،
+          کاتالوگ وب <strong className="text-foreground">ایرانسل</strong> و{" "}
           <strong className="text-foreground">رایتل (همراه و مودم)</strong> مستقیماً تازه شوند،
           سپس فایل‌های تغییریافته‌ی{" "}
           <code dir="ltr" className="font-mono text-foreground">src/data/providers/</code>{" "}
-          را push یا در گیت‌هاب آپلود کنید.
+          را push یا در گیت‌هاب آپلود کنید. (بخش اپ ایرانسل من و آپتل من نیاز به{" "}
+          <code dir="ltr" className="font-mono text-foreground">--input &lt;file.har&gt;</code>{" "}
+          دارند و از هرجای دنیا قابل ضبط‌اند.)
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <code

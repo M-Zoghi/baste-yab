@@ -15,7 +15,7 @@
   },
   "source": {
     "kind": "api",
-    "endpoint": "ادغام دو منبع: کاتالوگ عمومی irancell.ir/e/products (خودکار) + اپلیکیشن ایرانسل‌من my.irancell.ir (فقط HAR از داخل ایران)",
+    "endpoint": "ادغام دو منبع: کاتالوگ عمومی irancell.ir/e/products (خودکار) + اپلیکیشن ایرانسل‌من my.irancell.ir (فقط HAR، نیازمند ورود)",
     "fetchedAt": "2026-12-03T22:59:48.228Z",
     "parts": {
       "web": {
@@ -25,7 +25,7 @@
       },
       "portal": {
         "kind": "har",
-        "endpoint": "GET my.irancell.ir/api/catalog/v2/offers (normal + promo) — کاتالوگ اپ ایرانسل‌من؛ API نیازمند ورود، بروزرسانی فقط با HAR از داخل ایران",
+        "endpoint": "GET my.irancell.ir/api/catalog/v2/offers (normal + promo) — کاتالوگ اپ ایرانسل‌من؛ API از خارج ایران در دسترس است ولی نیازمند توکن ورود است (بروزرسانی با HAR)",
         "fetchedAt": "2026-12-03T22:52:34.968Z"
       }
     }
