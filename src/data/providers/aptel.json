@@ -16,12 +16,12 @@
   "source": {
     "kind": "api",
     "endpoint": "GET www.aptel.ir/api/ep/query?scope=public",
-    "fetchedAt": "2026-12-01T21:04:50.926Z",
+    "fetchedAt": "2026-12-03T02:16:52.904Z",
     "parts": {
       "public": {
         "kind": "api",
         "endpoint": "GET www.aptel.ir/api/ep/query?scope=public (کاتالوگ عمومی، بدون ورود)",
-        "fetchedAt": "2026-12-01T21:04:50.926Z"
+        "fetchedAt": "2026-12-03T02:16:52.904Z"
       },
       "portal": {
         "kind": "har",
@@ -64,7 +64,7 @@
       "group": null,
       "regulatoryCode": null,
       "ussd": null,
-      "note": "قیمت ویژه اپ آپتل من با ورود به حساب (فروشگاه عمومی همین حجم: ۱۷۰۰۰۰ تومان)",
+      "note": "قیمت ویژه اپ آپتل من با ورود به حساب (فروشگاه عمومی همین حجم: ۱۸۰۰۰۰ تومان)",
       "lastSeen": "2026-11-28T09:26:48.816Z",
       "portalOnly": true,
       "buyUrl": "https://my.aptel.ir/packages"
@@ -121,20 +121,6 @@
       "buyUrl": "https://my.aptel.ir/packages"
     },
     {
-      "id": "aptel-20789",
-      "title": "۲۰ گیگ ۳۰ روزه",
-      "kind": "internet",
-      "gb": 20,
-      "days": 30,
-      "price": 170000,
-      "oldPrice": null,
-      "discountPct": null,
-      "group": null,
-      "regulatoryCode": "534780",
-      "ussd": "*99*3*3*1#",
-      "note": null
-    },
-    {
       "id": "aptel-285",
       "title": "۱۰۰ گیگ ۳۶۵ روزه",
       "kind": "internet",
@@ -163,12 +149,12 @@
       "note": null
     },
     {
-      "id": "aptel-281",
-      "title": "۱۰ گیگ ۳۰ روزه",
+      "id": "aptel-20789",
+      "title": "۲۰ گیگ ۳۰ روزه",
       "kind": "internet",
-      "gb": 10,
+      "gb": 20,
       "days": 30,
-      "price": 90000,
+      "price": 180000,
       "oldPrice": null,
       "discountPct": null,
       "group": null,
@@ -188,6 +174,20 @@
       "group": null,
       "regulatoryCode": "534780",
       "ussd": "*99*3*2*4#",
+      "note": null
+    },
+    {
+      "id": "aptel-281",
+      "title": "۱۰ گیگ ۳۰ روزه",
+      "kind": "internet",
+      "gb": 10,
+      "days": 30,
+      "price": 95000,
+      "oldPrice": null,
+      "discountPct": null,
+      "group": null,
+      "regulatoryCode": "534780",
+      "ussd": "*99*3*3*1#",
       "note": null
     },
     {
