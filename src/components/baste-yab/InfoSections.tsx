@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  AlertCircle,
   AlertTriangle,
   ArrowUpLeft,
   Check,
@@ -65,30 +64,25 @@ export function OperatorNoticesSection({
 
       <div className="grid gap-3 md:grid-cols-2">
         {aptelEntry && (
-          <div className="md:col-span-2 rounded-xl border border-amber-500/35 bg-amber-500/[0.04] p-4">
+          <article className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-xs text-xs leading-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: aptelEntry.accent }}
+                />
                 <h3 className="text-[13.5px] font-bold text-foreground">
-                  {aptelEntry.nameFa} — بسته‌های اختصاصی «آپتل من» در فهرست است (ارزان‌تر با ورود به حساب)
+                  {aptelEntry.nameFa} — بسته‌های اختصاصی «آپتل من»
                 </h3>
               </div>
-              <a
-                href={APTEL_PORTAL_PAGE}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
-              >
-                <span>مشاهده قیمت‌ها با ورود به پنل</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+              <span className="rounded-md bg-amber-500/12 px-2 py-0.5 text-[10.5px] font-bold text-amber-700 dark:text-amber-300">
+                ارزان‌تر با ورود به حساب
+              </span>
             </div>
 
-            <p className="mt-1.5 text-xs leading-6 text-muted-foreground">
-              {aptelEntry.personalized!.note}
-            </p>
+            <p className="mt-2 text-muted-foreground">{aptelEntry.personalized!.note}</p>
 
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-amber-500/20 pt-2.5 text-xs">
+            <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 rounded-lg border border-border bg-muted/45 px-3 py-2 text-[11.5px]">
               {aptelEntry.personalized!.samples.map((s) => (
                 <div key={s.title} className="inline-flex items-center gap-1.5">
                   <span className="font-medium text-foreground">{s.title}:</span>
@@ -108,52 +102,97 @@ export function OperatorNoticesSection({
               ))}
             </div>
 
-            {aptelEntry.personalized!.source && (
-              <div className="mt-2 text-[10.5px] text-muted-foreground/80">
-                {aptelEntry.personalized!.source}
+            <div className="mt-auto pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-2.5 text-[11px]">
+                <span className="text-muted-foreground/85">
+                  {aptelEntry.personalized!.source ?? "منبع: پنل آپتل من"}
+                </span>
+                <a
+                  href={APTEL_PORTAL_PAGE}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-primary hover:underline"
+                >
+                  <span>مشاهده قیمت‌ها با ورود به پنل</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
               </div>
-            )}
-          </div>
+            </div>
+          </article>
         )}
 
         {samantelEntry && (
-          <div
-            className={`md:col-span-2 rounded-xl border p-4 shadow-xs text-xs leading-6 ${
-              isFriday
-                ? "border-primary/45 bg-primary/[0.045]"
-                : "border-border bg-card"
+          <article
+            className={`flex flex-col rounded-xl border bg-card p-4 shadow-xs text-xs leading-6 ${
+              isFriday ? "border-primary/45" : "border-border"
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-bold text-foreground">
-                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: samantelEntry.accent }} />
-                <span>سامانتل — تخفیف ۴۰٪ جمعه‌ها</span>
+              <div className="flex items-center gap-2">
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: samantelEntry.accent }}
+                />
+                <h3 className="text-[13.5px] font-bold text-foreground">
+                  {samantelEntry.nameFa} — تخفیف ۴۰٪ جمعه‌ها
+                </h3>
               </div>
-              {isFriday && (
-                <span className="rounded-md bg-primary/15 px-2 py-0.5 text-[11px] font-bold text-primary">
-                  امروز جمعه است · تخفیف ۴۰٪ اعمال شده
-                </span>
-              )}
+              <span
+                className={`rounded-md px-2 py-0.5 text-[10.5px] font-bold ${
+                  isFriday
+                    ? "bg-primary/12 text-primary"
+                    : "bg-muted text-muted-foreground"
+                }`}
+              >
+                {isFriday ? "امروز جمعه · تخفیف ۴۰٪ فعال" : "فقط روزهای جمعه"}
+              </span>
             </div>
-            <p className="mt-1.5 text-muted-foreground">
+
+            <p className="mt-2 text-muted-foreground">
               در روزهای <strong className="text-foreground">جمعه</strong> (به وقت تهران)، ۱۴ بستهٔ
               عمومی سامانتل با <strong className="text-foreground">۴۰٪ تخفیف</strong> عرضه می‌شوند؛
               بسته‌یاب در روزهای جمعه این قیمت‌های تخفیف‌خورده را به‌صورت خودکار محاسبه و رتبه‌بندی
               می‌کند. در صفحهٔ خرید سامانتل (<span className="font-mono">payment.samantel.ir/package</span>)
-              قبل از وارد کردن شماره قیمت عادی نمایش داده می‌شود و بلافاصله{" "}
+              قبل از وارد کردن شماره ممکن است قیمت عادی نمایش داده شود و بلافاصله{" "}
               <strong className="text-foreground">پس از وارد کردن شمارهٔ سامانتل</strong> قیمت
               با ۴۰٪ تخفیف اعمال خواهد شد.
             </p>
-          </div>
+
+            <div className="mt-auto pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-2.5 text-[11px]">
+                <span className="text-muted-foreground/85">مبنا: ساعت رسمی تهران</span>
+                <a
+                  href={samantelEntry.buyUrl ?? samantelEntry.site}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-primary hover:underline"
+                >
+                  <span>صفحه خرید سامانتل</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            </div>
+          </article>
         )}
 
         {mciEntry && (
-          <div className="rounded-xl border border-border bg-card p-4 shadow-xs text-xs leading-6">
-            <div className="flex items-center gap-2 font-bold text-foreground">
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: mciEntry.accent }} />
-              <span>همراه اول — فروشگاه رسمی + اپ همراه من</span>
+          <article className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-xs text-xs leading-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: mciEntry.accent }}
+                />
+                <h3 className="text-[13.5px] font-bold text-foreground">
+                  {mciEntry.nameFa} — فروشگاه رسمی + اپ همراه من
+                </h3>
+              </div>
+              <span className="rounded-md bg-muted px-2 py-0.5 text-[10.5px] font-bold text-muted-foreground">
+                فروشگاه + اپ
+              </span>
             </div>
-            <p className="mt-1.5 text-muted-foreground">
+
+            <p className="mt-2 text-muted-foreground">
               بسته‌های سیم‌کارت <strong className="text-foreground">انارستان</strong> فقط برای
               ترافیک <strong className="text-foreground">اینترنت داخلی</strong> هستند و با برچسب
               «فقط اینترنت داخلی» مشخص شده‌اند. کاتالوگ این اپراتور از دو منبع ادغام می‌شود:
@@ -165,19 +204,44 @@ export function OperatorNoticesSection({
               از اپ همراه من / my.mci.ir» مشخص شده‌اند و دکمه‌ی خریدشان مستقیم به my.mci.ir می‌رود
               (توجه کنید برخی از این بسته‌های اختصاصی اپ ممکن است برای همه مشترکان در دسترس نباشند).
             </p>
-          </div>
+
+            <div className="mt-auto pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-2.5 text-[11px]">
+                <span className="font-mono text-muted-foreground/85" dir="ltr">
+                  shop.mci.ir · my.mci.ir
+                </span>
+                <a
+                  href="https://my.mci.ir/panel/packages/list/internet"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-primary hover:underline"
+                >
+                  <span>پنل همراه من</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            </div>
+          </article>
         )}
 
         {irancellEntry && (
-          <div className="rounded-xl border border-border bg-card p-4 shadow-xs text-xs leading-6">
-            <div className="flex items-center gap-2 font-bold text-foreground">
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: irancellEntry.accent }}
-              />
-              <span>ایرانسل — وب‌سایت + اپلیکیشن ایرانسل من</span>
+          <article className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-xs text-xs leading-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: irancellEntry.accent }}
+                />
+                <h3 className="text-[13.5px] font-bold text-foreground">
+                  {irancellEntry.nameFa} — وب‌سایت + اپلیکیشن ایرانسل من
+                </h3>
+              </div>
+              <span className="rounded-md bg-muted px-2 py-0.5 text-[10.5px] font-bold text-muted-foreground">
+                وب‌سایت + اپ
+              </span>
             </div>
-            <p className="mt-1.5 text-muted-foreground">
+
+            <p className="mt-2 text-muted-foreground">
               کاتالوگ این اپراتور از دو منبع ادغام می‌شود: وب‌سایت{" "}
               <span className="font-mono">irancell.ir</span> و اپلیکیشن{" "}
               <strong className="text-foreground">ایرانسل من</strong> (my.irancell.ir).
@@ -192,7 +256,24 @@ export function OperatorNoticesSection({
               «تعرفه آزاد» و «اشتراک هر گیگ» به‌دلیل نداشتن حجم ثابت از رتبه‌بندی کنار
               گذاشته شده‌اند.
             </p>
-          </div>
+
+            <div className="mt-auto pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-2.5 text-[11px]">
+                <span className="font-mono text-muted-foreground/85" dir="ltr">
+                  irancell.ir · my.irancell.ir
+                </span>
+                <a
+                  href="https://my.irancell.ir/dlp?id=proi"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-primary hover:underline"
+                >
+                  <span>پنل ایرانسل من</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            </div>
+          </article>
         )}
       </div>
     </section>
