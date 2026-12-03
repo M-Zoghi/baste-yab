@@ -42,14 +42,17 @@ const PART_LABEL: Record<string, string> = {
 
 export function OperatorNoticesSection({
   entries,
+  isFriday = false,
 }: {
   entries: (typeof ENTRIES)[number][];
+  isFriday?: boolean;
 }) {
   const aptelEntry = entries.find((e) => e.key === "aptel" && e.personalized?.applies);
   const mciEntry = entries.find((e) => e.key === "mci");
   const irancellEntry = entries.find((e) => e.key === "irancell");
+  const samantelEntry = entries.find((e) => e.key === "samantel");
 
-  if (!aptelEntry && !mciEntry && !irancellEntry) return null;
+  if (!aptelEntry && !mciEntry && !irancellEntry && !samantelEntry) return null;
 
   return (
     <section id="notices" aria-label="نکات و هشدارهای اپراتورها" className="mt-8 space-y-3">
@@ -110,6 +113,37 @@ export function OperatorNoticesSection({
                 {aptelEntry.personalized!.source}
               </div>
             )}
+          </div>
+        )}
+
+        {samantelEntry && (
+          <div
+            className={`md:col-span-2 rounded-xl border p-4 shadow-xs text-xs leading-6 ${
+              isFriday
+                ? "border-primary/45 bg-primary/[0.045]"
+                : "border-border bg-card"
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-bold text-foreground">
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: samantelEntry.accent }} />
+                <span>سامانتل — تخفیف ۴۰٪ جمعه‌ها</span>
+              </div>
+              {isFriday && (
+                <span className="rounded-md bg-primary/15 px-2 py-0.5 text-[11px] font-bold text-primary">
+                  امروز جمعه است · تخفیف ۴۰٪ اعمال شده
+                </span>
+              )}
+            </div>
+            <p className="mt-1.5 text-muted-foreground">
+              در روزهای <strong className="text-foreground">جمعه</strong> (به وقت تهران)، ۱۴ بستهٔ
+              عمومی سامانتل با <strong className="text-foreground">۴۰٪ تخفیف</strong> عرضه می‌شوند؛
+              بسته‌یاب در روزهای جمعه این قیمت‌های تخفیف‌خورده را به‌صورت خودکار محاسبه و رتبه‌بندی
+              می‌کند. در صفحهٔ خرید سامانتل (<span className="font-mono">payment.samantel.ir/package</span>)
+              قبل از وارد کردن شماره قیمت عادی نمایش داده می‌شود و بلافاصله{" "}
+              <strong className="text-foreground">پس از وارد کردن شمارهٔ سامانتل</strong> قیمت
+              با ۴۰٪ تخفیف اعمال خواهد شد.
+            </p>
           </div>
         )}
 

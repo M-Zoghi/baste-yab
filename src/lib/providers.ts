@@ -259,12 +259,65 @@ export interface Row extends DerivedPkg {
   isFree: boolean;
 }
 
-export function allPackages(): DerivedPkg[] {
+/** Samantel Friday ("جمعه") 40% discount applies on payment.samantel.ir/package after entering a Samantel number. */
+export const SAMANTEL_FRIDAY_DISCOUNT_PCT = 40;
+export const SAMANTEL_FRIDAY_DISCOUNT_IDS = new Set<string>([
+  "350",  // 1d 1GB
+  "351",  // 7d 1GB
+  "365",  // 14d 3GB
+  "379",  // 31d 3GB
+  "380",  // 31d 4GB
+  "397",  // 60d 10GB
+  "400",  // 60d 15GB
+  "407",  // 90d 15GB
+  "412",  // 90d 18GB
+  "417",  // 180d 36GB
+  "429",  // 270d 50GB
+  "424",  // 270d 72GB
+  "618",  // 365d 80GB
+  "1293", // 365d 400GB
+]);
+export const SAMANTEL_FRIDAY_NOTE =
+  "تخفیف ۴۰٪ جمعه (پس از وارد کردن شماره در صفحه خرید سامانتل)";
+
+export function isTehranFriday(date: Date = new Date()): boolean {
+  try {
+    const wd = new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      timeZone: "Asia/Tehran",
+    }).format(date);
+    return wd === "Fri";
+  } catch {
+    // Fallback: Iran Standard Time is UTC+03:30 year-round
+    const tehranMs = date.getTime() + 210 * 60_000;
+    return new Date(tehranMs).getUTCDay() === 5;
+  }
+}
+
+export function allPackages(opts?: { samantelFriday?: boolean }): DerivedPkg[] {
   const out: DerivedPkg[] = [];
   for (const e of ENTRIES) {
     if (e.status !== "live" || !e.doc) continue;
     for (const p of e.doc.packages) {
-      const text = `${p.title} ${p.note ?? ""} ${p.group ?? ""}`;
+      let pkgPrice = p.price;
+      let pkgOldPrice = p.oldPrice;
+      let pkgDiscountPct = p.discountPct;
+      let pkgNote = p.note;
+
+      if (
+        opts?.samantelFriday &&
+        e.key === "samantel" &&
+        SAMANTEL_FRIDAY_DISCOUNT_IDS.has(p.id) &&
+        p.discountPct == null &&
+        p.price > 0
+      ) {
+        pkgOldPrice = p.oldPrice && p.oldPrice > p.price ? p.oldPrice : p.price;
+        pkgPrice = Math.round(p.price * (1 - SAMANTEL_FRIDAY_DISCOUNT_PCT / 100));
+        pkgDiscountPct = SAMANTEL_FRIDAY_DISCOUNT_PCT;
+        pkgNote = p.note ? `${p.note} · ${SAMANTEL_FRIDAY_NOTE}` : SAMANTEL_FRIDAY_NOTE;
+      }
+
+      const text = `${p.title} ${pkgNote ?? ""} ${p.group ?? ""}`;
       const domesticOnly = Boolean(
         p.domesticOnly || /انارستان|فقط اینترنت داخلی/.test(text),
       );
@@ -281,6 +334,10 @@ export function allPackages(): DerivedPkg[] {
 
       out.push({
         ...p,
+        price: pkgPrice,
+        oldPrice: pkgOldPrice,
+        discountPct: pkgDiscountPct,
+        note: pkgNote,
         kind: p.kind ?? "internet",
         domesticOnly,
         portalOnly,

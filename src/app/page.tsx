@@ -51,6 +51,7 @@ import {
   faDate,
   faDigits,
   fmtValue,
+  isTehranFriday,
   rankRows,
   type Category,
   type HomeTech,
@@ -94,6 +95,22 @@ const subscribeScroll = (cb: () => void) => {
 const getScrollSnapshot = () => window.scrollY > 480;
 const getScrollServerSnapshot = () => false;
 
+const subscribeTehranDay = (cb: () => void) => {
+  const id = window.setInterval(cb, 30_000);
+  const onVisible = () => {
+    if (document.visibilityState === "visible") cb();
+  };
+  document.addEventListener("visibilitychange", onVisible);
+  window.addEventListener("focus", cb);
+  return () => {
+    window.clearInterval(id);
+    document.removeEventListener("visibilitychange", onVisible);
+    window.removeEventListener("focus", cb);
+  };
+};
+const getTehranFridaySnapshot = () => isTehranFriday();
+const getTehranFridayServerSnapshot = () => false;
+
 export default function Page() {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
@@ -105,6 +122,11 @@ export default function Page() {
     subscribeScroll,
     getScrollSnapshot,
     getScrollServerSnapshot,
+  );
+  const isFriday = useSyncExternalStore(
+    subscribeTehranDay,
+    getTehranFridaySnapshot,
+    getTehranFridayServerSnapshot,
   );
   const dark = mounted ? resolvedTheme === "dark" : false;
 
@@ -158,7 +180,7 @@ export default function Page() {
     () => ENTRIES.filter((e) => e.category === cat && e.status === "awaiting"),
     [cat],
   );
-  const allLive = useMemo(() => allPackages(), []);
+  const allLive = useMemo(() => allPackages({ samantelFriday: isFriday }), [isFriday]);
 
   const countByCat = useMemo(() => {
     const m: Record<Category, number> = { home: 0, mobile: 0 };
@@ -298,17 +320,7 @@ export default function Page() {
     includedRestrictions,
   ]);
 
-  const calcPool = useMemo(() => {
-    return inCat.filter(
-      (p) =>
-        provSel.has(p.entryKey) &&
-        kinds.has(p.kind) &&
-        (cat !== "home" || homeTech === "all" || p.homeTech === homeTech) &&
-        (!hidePortalOnly || !p.portalOnly) &&
-        (p.restrictions.length === 0 ||
-          p.restrictions.every((tag) => includedRestrictions.has(tag))),
-    );
-  }, [inCat, provSel, kinds, cat, homeTech, hidePortalOnly, includedRestrictions]);
+  const calcPool = filtered;
 
   const rows = useMemo(
     () => rankRows(filtered, { metric, vat, sort }),
@@ -511,6 +523,40 @@ export default function Page() {
       updateState((prev) => ({ ...prev, includedRestrictions: new Set() })),
     activeFilters,
     onReset: reset,
+  };
+
+  const activeFilterChipsProps = {
+    query,
+    onClearQuery: () => updateState((prev) => ({ ...prev, query: "" })),
+    cat,
+    homeTech,
+    onClearHomeTech: () => updateState((prev) => ({ ...prev, homeTech: "all" })),
+    liveEntries,
+    provSel,
+    onToggleProvider: toggleProvider,
+    onSelectAllProviders: () =>
+      updateState((prev) => ({ ...prev, provSel: new Set(liveKeysOf(prev.cat)) })),
+    kinds,
+    onToggleKind: toggleKind,
+    durations,
+    onToggleDuration: toggleDuration,
+    maxPrice: effectiveMaxPrice,
+    vat,
+    onClearMaxPrice: () => updateState((prev) => ({ ...prev, maxPrice: null })),
+    minGB,
+    onClearMinGB: () => updateState((prev) => ({ ...prev, minGB: 0 })),
+    onlyDisc,
+    onClearOnlyDisc: () => updateState((prev) => ({ ...prev, onlyDisc: false })),
+    hideFree,
+    onClearHideFree: () => updateState((prev) => ({ ...prev, hideFree: false })),
+    hidePortalOnly,
+    onClearHidePortalOnly: () =>
+      updateState((prev) => ({ ...prev, hidePortalOnly: false })),
+    includedRestrictions,
+    onToggleRestriction: toggleRestriction,
+    sort,
+    onResetSort: () => updateState((prev) => ({ ...prev, sort: "best" })),
+    onResetAll: reset,
   };
 
   const activeMobileTab: MobileTab = mobileSubTab === "browse" ? cat : mobileSubTab;
@@ -865,6 +911,8 @@ export default function Page() {
                 <span>مالیات {vat ? "+۱۰٪" : "بدون"}</span>
               </button>
             </div>
+
+            <ActiveFilterChips {...activeFilterChipsProps} />
 
             {liveEntries.length > 0 ? (
               <NeedCalculator packages={calcPool} vat={vat} dark={dark} embedded />
@@ -1346,41 +1394,7 @@ export default function Page() {
             </div>
 
             {/* Active Filter Chips Strip */}
-            <ActiveFilterChips
-              query={query}
-              onClearQuery={() => updateState((prev) => ({ ...prev, query: "" }))}
-              cat={cat}
-              homeTech={homeTech}
-              onClearHomeTech={() => updateState((prev) => ({ ...prev, homeTech: "all" }))}
-              liveEntries={liveEntries}
-              provSel={provSel}
-              onToggleProvider={toggleProvider}
-              onSelectAllProviders={() =>
-                updateState((prev) => ({ ...prev, provSel: new Set(liveKeysOf(prev.cat)) }))
-              }
-              kinds={kinds}
-              onToggleKind={toggleKind}
-              durations={durations}
-              onToggleDuration={toggleDuration}
-              maxPrice={effectiveMaxPrice}
-              vat={vat}
-              onClearMaxPrice={() => updateState((prev) => ({ ...prev, maxPrice: null }))}
-              minGB={minGB}
-              onClearMinGB={() => updateState((prev) => ({ ...prev, minGB: 0 }))}
-              onlyDisc={onlyDisc}
-              onClearOnlyDisc={() => updateState((prev) => ({ ...prev, onlyDisc: false }))}
-              hideFree={hideFree}
-              onClearHideFree={() => updateState((prev) => ({ ...prev, hideFree: false }))}
-              hidePortalOnly={hidePortalOnly}
-              onClearHidePortalOnly={() =>
-                updateState((prev) => ({ ...prev, hidePortalOnly: false }))
-              }
-              includedRestrictions={includedRestrictions}
-              onToggleRestriction={toggleRestriction}
-              sort={sort}
-              onResetSort={() => updateState((prev) => ({ ...prev, sort: "best" }))}
-              onResetAll={reset}
-            />
+            <ActiveFilterChips {...activeFilterChipsProps} />
 
             {/* Interactive Need / Multi-pack Calculator (Desktop inline; mobile has dedicated Calc tab) */}
             {calcOpen && liveEntries.length > 0 && (
@@ -1487,7 +1501,10 @@ export default function Page() {
 
         {/* Dedicated Operator Notices Section (always on lg+; inside Info tab on mobile) */}
         <div className={mobileSubTab === "info" ? "block mt-4 lg:mt-0" : "hidden lg:block"}>
-          <OperatorNoticesSection entries={liveEntries.filter((e) => provSel.has(e.key))} />
+          <OperatorNoticesSection
+            entries={liveEntries.filter((e) => provSel.has(e.key))}
+            isFriday={isFriday}
+          />
         </div>
       </main>
 
@@ -1580,7 +1597,9 @@ export default function Page() {
               onClick={() => setFilterDrawerOpen(false)}
               className="h-11 w-full rounded-2xl font-bold cursor-pointer"
             >
-              نمایش {faDigits(rows.length)} بسته
+              {mobileSubTab === "calc"
+                ? `اعمال فیلتر (${faDigits(rows.length)} بسته)`
+                : `نمایش ${faDigits(rows.length)} بسته`}
             </Button>
           </div>
         </DrawerContent>
@@ -1595,7 +1614,7 @@ export default function Page() {
         onSelectTab={handleSelectMobileTab}
         onOpenFilters={() => {
           setCompareOpen(false);
-          if (mobileSubTab !== "browse") {
+          if (mobileSubTab !== "browse" && mobileSubTab !== "calc") {
             setMobileSubTab("browse");
           }
           setFilterDrawerOpen((prev) => !prev);

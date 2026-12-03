@@ -347,9 +347,16 @@ export function NeedCalculator({
                           {opt.pkg.providerName}
                         </span>
                       </div>
-                      <span className="fa-num shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10.5px] font-bold text-foreground">
-                        {countText}
-                      </span>
+                      <div className="flex shrink-0 items-center gap-1">
+                        {opt.pkg.discountPct != null && (
+                          <span className="fa-num rounded-md bg-amber-500/15 px-1.5 py-0.5 text-[10.5px] font-bold text-amber-700 dark:text-amber-400">
+                            {faDigits(opt.pkg.discountPct)}٪ تخفیف
+                          </span>
+                        )}
+                        <span className="fa-num shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10.5px] font-bold text-foreground">
+                          {countText}
+                        </span>
+                      </div>
                     </div>
 
                     <div className="text-[13.5px] font-bold leading-5 text-foreground">
@@ -385,11 +392,18 @@ export function NeedCalculator({
 
                   <div className="flex items-center justify-between gap-2 border-t border-border/50 pt-2">
                     <div>
-                      <div className="fa-num text-[15px] font-extrabold text-primary">
-                        {fmtToman(opt.totalPrice)}{" "}
-                        <span className="text-[11px] font-medium text-muted-foreground">
-                          تومان
-                        </span>
+                      <div className="flex flex-wrap items-baseline gap-1.5">
+                        <div className="fa-num text-[15px] font-extrabold text-primary">
+                          {fmtToman(opt.totalPrice)}{" "}
+                          <span className="text-[11px] font-medium text-muted-foreground">
+                            تومان
+                          </span>
+                        </div>
+                        {opt.pkg.oldPrice != null && (
+                          <span className="fa-num text-[11px] text-muted-foreground line-through decoration-1">
+                            {fmtToman(opt.pkg.oldPrice * vatFactor * opt.count)}
+                          </span>
+                        )}
                       </div>
                       {opt.count > 1 && (
                         <div className="fa-num text-[10.5px] text-muted-foreground">
