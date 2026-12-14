@@ -16,7 +16,7 @@
   "source": {
     "kind": "api",
     "endpoint": "POST /api/mediator/samantel/ (getpackagebyproduct, productId=1)",
-    "fetchedAt": "2026-12-13T17:42:45.698Z"
+    "fetchedAt": "2026-12-14T19:15:03.750Z"
   },
   "prices": {
     "unit": "toman",
@@ -360,20 +360,6 @@
       "note": null
     },
     {
-      "id": "1083",
-      "title": "رومینگ عراق ۳ گیگابایت ۱۴ روزه",
-      "kind": "roaming",
-      "gb": 3,
-      "days": 14,
-      "price": 350000,
-      "oldPrice": null,
-      "discountPct": null,
-      "group": "بسته های‌رومینگ",
-      "regulatoryCode": null,
-      "ussd": null,
-      "note": null
-    },
-    {
       "id": "952",
       "title": "رومینگ ترکیه ۲۰ گیگ ۳۰ روزه",
       "kind": "roaming",
@@ -402,54 +388,12 @@
       "note": null
     },
     {
-      "id": "1081",
-      "title": "رومینگ عراق ۱.۵ گیگابایت ۷ روزه",
-      "kind": "roaming",
-      "gb": 1.5,
-      "days": 7,
-      "price": 220000,
-      "oldPrice": null,
-      "discountPct": null,
-      "group": "بسته های‌رومینگ",
-      "regulatoryCode": null,
-      "ussd": null,
-      "note": null
-    },
-    {
       "id": "950",
       "title": "رومینگ ترکیه ۳ گیگ ۷ روزه",
       "kind": "roaming",
       "gb": 3,
       "days": 7,
       "price": 525000,
-      "oldPrice": null,
-      "discountPct": null,
-      "group": "بسته های‌رومینگ",
-      "regulatoryCode": null,
-      "ussd": null,
-      "note": null
-    },
-    {
-      "id": "1079",
-      "title": "رومینگ عراق ۱ گیگابایت ۷ روزه",
-      "kind": "roaming",
-      "gb": 1,
-      "days": 7,
-      "price": 180000,
-      "oldPrice": null,
-      "discountPct": null,
-      "group": "بسته های‌رومینگ",
-      "regulatoryCode": null,
-      "ussd": null,
-      "note": null
-    },
-    {
-      "id": "1077",
-      "title": "رومینگ عراق ۳۰۰ مگابایت ۷ روزه",
-      "kind": "roaming",
-      "gb": 0.3,
-      "days": 7,
-      "price": 90000,
       "oldPrice": null,
       "discountPct": null,
       "group": "بسته های‌رومینگ",
