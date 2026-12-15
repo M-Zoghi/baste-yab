@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Award, Check, Copy, ExternalLink, Phone, Scale, Trash2, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -10,7 +9,7 @@ import {
   DrawerDescription,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import { useToast } from "@/hooks/use-toast";
+import { useCopyWithToast } from "@/hooks/use-copy-toast";
 import {
   PORTAL_AVAILABILITY_NOTE,
   VAT_RATE,
@@ -37,8 +36,8 @@ export function CompareBody({
   onClear,
   onBrowse,
 }: CompareBodyProps) {
-  const { toast } = useToast();
-  const [copiedSummary, setCopiedSummary] = useState(false);
+  const { copiedId, copyText } = useCopyWithToast();
+  const copiedSummary = copiedId === "compare-summary";
 
   const f = vat ? 1 + VAT_RATE : 1;
   const paidPerGB = items.filter((i) => !i.isFree).map((i) => i.perGB * f);
@@ -46,7 +45,7 @@ export function CompareBody({
   const maxGB = items.length ? Math.max(...items.map((i) => i.gb)) : 0;
   const maxDays = items.length ? Math.max(...items.map((i) => i.days)) : 0;
 
-  const handleCopySummary = async () => {
+  const handleCopySummary = () => {
     if (!items.length) return;
     const header = `مقایسه ${faDigits(items.length)} بسته اینترنت (${vat ? "با احتساب ۱۰٪ مالیات" : "بدون مالیات"}):`;
     const lines = items.map((item, idx) => {
@@ -59,14 +58,7 @@ export function CompareBody({
       return `${faDigits(idx + 1)}) ${item.providerName} — ${item.title}\n   حجم: ${fmtGB(item.gb)} | مدت: ${item.days ? `${faDigits(item.days)} روز` : "—"} | قیمت: ${priceStr} (${perGbStr})${ussdStr}${portalStr}`;
     });
     const text = `${header}\n\n${lines.join("\n\n")}`;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedSummary(true);
-      toast({ title: "خلاصه مقایسه کپی شد" });
-      setTimeout(() => setCopiedSummary(false), 1800);
-    } catch {
-      toast({ title: "کپی انجام نشد" });
-    }
+    void copyText("compare-summary", text, { title: "خلاصه مقایسه کپی شد" });
   };
 
   if (items.length === 0) {
@@ -330,7 +322,7 @@ export function CompareBody({
               </td>
               {items.map((item) => (
                 <td key={`${item.entryKey}:${item.id}`} className="fa-num py-3 px-3">
-                  {item.days > 0 ? `${fmtValue(item.perGBDay * f)} تومان` : "—"}
+                  {item.days > 0 && item.perGBDay != null ? `${fmtValue(item.perGBDay * f)} تومان` : "—"}
                 </td>
               ))}
             </tr>

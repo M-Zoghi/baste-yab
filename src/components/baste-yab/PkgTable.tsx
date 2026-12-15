@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Award, Check, Copy, ExternalLink, Gift, Info, Phone, Scale, ShieldAlert, Smartphone } from "lucide-react";
 
 import {
@@ -13,7 +12,7 @@ import {
   type Metric,
   type Row,
 } from "@/lib/providers";
-import { useToast } from "@/hooks/use-toast";
+import { useCopyWithToast } from "@/hooks/use-copy-toast";
 import { KIND_LABEL, accentBadgeStyle, ussdTelHref, valueBadgeStyle, valueColor } from "./helpers";
 
 interface PkgTableProps {
@@ -33,22 +32,14 @@ export function PkgTable({
   compareIds,
   onToggleCompare,
 }: PkgTableProps) {
-  const { toast } = useToast();
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const { copiedId, copyText } = useCopyWithToast();
 
-  const handleCopy = async (uid: string, ussd: string, provider: string) => {
-    try {
-      await navigator.clipboard.writeText(ussd);
-      setCopiedId(uid);
-      toast({
-        title: "کد دستوری کپی شد",
-        description: `${ussd} — ${provider}`,
-      });
-      setTimeout(() => setCopiedId((prev) => (prev === uid ? null : prev)), 1800);
-    } catch {
-      toast({ title: "کپی انجام نشد", description: `کد دستوری: ${ussd}` });
-    }
-  };
+  const handleCopy = (uid: string, ussd: string, provider: string) =>
+    copyText(uid, ussd, {
+      title: "کد دستوری کپی شد",
+      description: `${ussd} — ${provider}`,
+      failDescription: `کد دستوری: ${ussd}`,
+    });
 
   const unitLabel = metric === "pergb" ? "ت/گیگ" : "ت/گیگ×روز";
 

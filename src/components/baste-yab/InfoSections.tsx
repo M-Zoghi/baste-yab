@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   AlertTriangle,
   ArrowUpLeft,
@@ -13,7 +12,7 @@ import {
 } from "lucide-react";
 
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { useToast } from "@/hooks/use-toast";
+import { useCopyWithToast } from "@/hooks/use-copy-toast";
 import {
   ENTRIES,
   APTEL_PORTAL_PAGE,
@@ -281,22 +280,10 @@ export function OperatorNoticesSection({
 }
 
 export function ProviderSourcesSection({ mounted }: { mounted: boolean }) {
-  const { toast } = useToast();
-  const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
+  const { copiedId: copiedCmd, copyText } = useCopyWithToast();
 
-  const copyCommand = async (id: string, cmd: string) => {
-    try {
-      await navigator.clipboard.writeText(cmd);
-      setCopiedCmd(id);
-      toast({
-        title: "دستور کپی شد",
-        description: cmd,
-      });
-      setTimeout(() => setCopiedCmd((prev) => (prev === id ? null : prev)), 1800);
-    } catch {
-      toast({ title: "کپی انجام نشد", description: cmd });
-    }
-  };
+  const copyCommand = (id: string, cmd: string) =>
+    copyText(id, cmd, { title: "دستور کپی شد", description: cmd });
 
   const iranBatchCmd = "npm run update:iran";
 
@@ -583,9 +570,9 @@ export function AwaitingStrip({ entries }: { entries: (typeof ENTRIES)[number][]
     <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-border bg-card px-4 py-3 shadow-xs text-xs text-muted-foreground">
       <span className="font-bold text-foreground/80">در انتظار داده (نیازمند نمونه‌ی HAR):</span>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        {entries.map((e, idx) => (
-          <TooltipProvider key={e.key}>
-            <Tooltip>
+        <TooltipProvider>
+          {entries.map((e, idx) => (
+            <Tooltip key={e.key}>
               <TooltipTrigger asChild>
                 <span className="inline-flex cursor-help items-center gap-1.5 font-medium text-muted-foreground hover:text-foreground">
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: e.accent }} />
@@ -600,8 +587,8 @@ export function AwaitingStrip({ entries }: { entries: (typeof ENTRIES)[number][]
                 <div className="text-xs opacity-85">{e.awaitingNote}</div>
               </TooltipContent>
             </Tooltip>
-          </TooltipProvider>
-        ))}
+          ))}
+        </TooltipProvider>
       </div>
       <a
         href="https://github.com/M-Zoghi/baste-yab/blob/main/DATA.md"

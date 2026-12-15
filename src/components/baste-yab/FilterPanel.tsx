@@ -34,7 +34,6 @@ interface FilterPanelProps {
   query: string;
   onQueryChange: (q: string) => void;
   liveEntries: (typeof ENTRIES)[number][];
-  awaitingEntries: (typeof ENTRIES)[number][];
   provSel: Set<string>;
   onToggleProvider: (key: string) => void;
   onSelectAllProviders: () => void;
@@ -74,7 +73,7 @@ const SHORT_RESTRICTION_LABEL: Record<RestrictionTag, string> = {
   night: "شبانه (۲ تا ۷ صبح)",
   morning: "صبحانت (۶ تا ۱۲)",
   hourly: "ساعتی",
-  domestic: "انارستان (داخلی)",
+  domestic: "داخلی (انارستان / روبیکا)",
   newUser: "مشترک جدید",
   youth: "زیر ۲۸ سال",
 };

@@ -173,11 +173,13 @@ const DATA_DIR = path.join(ROOT, 'src', 'data', 'providers');
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const iranOnly = process.argv.includes('--iran');
+const probeOnly = process.argv.includes('--probe');
 const IRAN_ONLY_IDS = new Set(['mci', 'irancell', 'rightel']);
 
 const faDigits = (s) => String(s).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
 const enDigits = (s) => String(s ?? '').replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
 const round = (n) => Math.round(n);
+const fmtToman = (n) => faDigits(round(n).toLocaleString('en-US')).replace(/,/g, '٬');
 const pct = (price, oldPrice) => (oldPrice && oldPrice > price ? round((1 - price / oldPrice) * 100) : null);
 
 async function writeProvider(id, doc) {
@@ -300,7 +302,7 @@ async function fetchSamantel() {
       gb, days, price,
       oldPrice: oldPrice > price ? round(oldPrice) : null,
       discountPct: pct(price, oldPrice),
-      group: (o.groupName || '').replace(/ی /g, 'ی‌') || null, // «بسته‌های …»
+      group: (o.groupName || '').replace(/\s+/g, ' ').replace(/های /g, '‌های ').trim() || null, // «بسته‌های …»
       regulatoryCode: o.regulator || null,
       ussd: null,
       note: o.type === 'NIGHT' ? 'شبانه' : null,
@@ -325,7 +327,7 @@ const APTEL_URL = 'https://www.aptel.ir/api/ep/query?scope=public';
 const APTEL_STALE_DAYS = 14; // public API unreachable → keep the previous capture up to this age
 const APTEL_PORTAL_PAGE = 'https://my.aptel.ir/packages'; // «آپتل من» buy page — portal-only packs deep-link here
 const APTEL_PORTAL_NOTE_NO_TWIN = 'فروش و این قیمت فقط با ورود به حساب در اپ آپتل من — در فروشگاه عمومی نیست';
-const APTEL_PORTAL_NOTE_TEXT = 'فهرست اصلی، قیمت‌های عمومی فروشگاه است (بدون ورود)؛ اما بسته‌های اختصاصی اپ «آپتل من» حالا خودشان با برچسب «فروش فقط از اپ آپتل من / my.aptel.ir» در همان فهرست آمده‌اند. قیمت آن‌ها قیمتِ اپِ مشترکین (با ورود به حساب) است و بدون ورود در فروشگاه عمومی وجود ندارند — مثلاً همان ۲۰ گیگ ۳۰ روزه در اپ ۸۰٬۰۰۰ تومان است ولی در فروشگاه عمومی ۱۷۰٬۰۰۰ تومان. هدیه‌ی نصب «آپتل من» (۵ گیگ ۷ روزه) هم رایگان است.';
+const APTEL_PORTAL_NOTE_TEXT = 'فهرست اصلی، قیمت‌های عمومی فروشگاه است (بدون ورود)؛ اما بسته‌های اختصاصی اپ «آپتل من» حالا خودشان با برچسب «فروش فقط از اپ آپتل من / my.aptel.ir» در همان فهرست آمده‌اند. قیمت آن‌ها قیمتِ اپِ مشترکین (با ورود به حساب) است و بدون ورود در فروشگاه عمومی وجود ندارند — مثلاً همان ۲۰ گیگ ۳۰ روزه در اپ ۸۰٬۰۰۰ تومان است ولی در فروشگاه عمومی ۱۸۰٬۰۰۰ تومان. هدیه‌ی نصب «آپتل من» (۵ گیگ ۷ روزه) هم رایگان است.';
 
 /** "20 گیگابایت" / "500 مگابایت" (fa or en digits) → GB; null if unparseable. */
 function aptelDescGB(desc) {
@@ -505,7 +507,7 @@ function aptelPortalFromHar(raw) {
         – «ویژه آپتل من» promo packs (strike-through original price + discount badge)
         – plain-looking packs that are simply cheaper than the public catalog
           (e.g. the AptelPrime «۱۰ گیگ ۳۰ روزه» that actually grants 20 GB at
-          80,000 — the public 20GB/30d costs 170,000)
+          80,000 — the public 20GB/30d costs 180,000)
     • personalized.samples — ONLY the free install gifts (price 0, with a
       data volume — the 60-minute voice gift carries no volume and stays out).
     The public-twin filter is spec-based (kind/gb/days/price): the portal
@@ -658,7 +660,7 @@ async function fetchAptel() {
         publicPart = {
           kind: prev?.source?.parts?.public?.kind || prev?.source?.kind || 'api',
           fetchedAt: prevPublicAt,
-          packages: prev.packages,
+          packages: prev.packages.filter((p) => !/^aptel-my-/.test(p.id)),
           excluded: prev.excluded || [],
         };
       } else {
@@ -720,7 +722,7 @@ async function fetchAptel() {
       (w) => w.kind === p.kind && w.gb === p.gb && w.days === p.days && w.price > p.price,
     );
     const note = twin
-      ? `قیمت ویژه اپ آپتل من با ورود به حساب (فروشگاه عمومی همین حجم: ${faDigits(String(twin.price))} تومان)`
+      ? `قیمت ویژه اپ آپتل من با ورود به حساب (فروشگاه عمومی همین حجم: ${fmtToman(twin.price)} تومان)`
       : APTEL_PORTAL_NOTE_NO_TWIN;
     merged.push({ ...p, note, portalOnly: true, buyUrl: APTEL_PORTAL_PAGE });
     if (twin) cheaperWithLogin += 1;
@@ -1216,8 +1218,9 @@ async function mciPortalUnitsFromApi() {
 
 const MCI_FA_NUMS = {
   یک: 1, دو: 2, سه: 3, چهار: 4, پنج: 5, شش: 6, شیش: 6, هفت: 7, هشت: 8,
-  نه: 9, ده: 10, یازده: 11, دوازده: 12, سی: 30, چهل: 40, پنجاه: 50,
-  شصت: 60, هفتاد: 70, هشتاد: 80, نود: 90, صد: 100,
+  نه: 9, ده: 10, یازده: 11, دوازده: 12, سیزده: 13, چهارده: 14, پانزده: 15,
+  شانزده: 16, هفده: 17, هجده: 18, نوزده: 19, بیست: 20,
+  سی: 30, چهل: 40, پنجاه: 50, شصت: 60, هفتاد: 70, هشتاد: 80, نود: 90, صد: 100,
 };
 
 /** «بسته اینترنت سی روزه 5 گیگابایت» → {gb: 5, days: 30}. Persian word
@@ -1225,15 +1228,15 @@ const MCI_FA_NUMS = {
  *  «ماهه» ×30 and «ساله» ×365 follow the rightel convention. */
 function mciPortalNameParse(name) {
   const s = enDigits(String(name).replace(/\s+/g, ' '));
-  const NUM = 'یک|دو|سه|چهار|پنج|شش|شیش|هفت|هشت|نه|ده|یازده|دوازده|سی|چهل|پنجاه|شصت|هفتاد|هشتاد|نود|صد';
+  const NUM = 'یک|دو|سه|چهار|پنج|شش|شیش|هفت|هشت|نه|ده|یازده|دوازده|سیزده|چهارده|پانزده|شانزده|هفده|هجده|نوزده|بیست|سی|چهل|پنجاه|شصت|هفتاد|هشتاد|نود|صد';
   const val = (m) => (m ? (MCI_FA_NUMS[m[1]] != null ? MCI_FA_NUMS[m[1]] : parseFloat(m[1]) || 0) : 0);
   let days = val(s.match(new RegExp(`(${NUM}|\\d+(?:\\.\\d+)?)\\s*روزه`)));
   if (!days) days = val(s.match(new RegExp(`(${NUM}|\\d+(?:\\.\\d+)?)\\s*ماهه`))) * 30;
   if (!days) days = val(s.match(new RegExp(`(${NUM}|\\d+(?:\\.\\d+)?)\\s*ساله`))) * 365;
   let gb = 0;
-  let m = s.match(/(\d+(?:\.\d+)?)\s*گیگابایت/);
+  let m = s.match(/(\d+(?:\.\d+)?)\s*گیگ(?:ابایت)?/);
   if (m) gb = +m[1];
-  else if ((m = s.match(/(\d+(?:\.\d+)?)\s*مگابایت/))) gb = +m[1] / 1024;
+  else if ((m = s.match(/(\d+(?:\.\d+)?)\s*مگ(?:ابایت)?(?!ابیت)/))) gb = +m[1] / 1024;
   return { gb: Math.round(gb * 10000) / 10000, days: Math.round(days) };
 }
 
@@ -1341,9 +1344,12 @@ async function fetchMci() {
       const ageDays = prevShopMeta?.fetchedAt
         ? (Date.now() - Date.parse(prevShopMeta.fetchedAt)) / 86400000
         : Infinity;
-      if (prevShopPacks.length && ageDays <= MCI_SHOP_STALE_DAYS) {
+      if (prevShopPacks.length && (ageDays <= MCI_SHOP_STALE_DAYS || prevShopMeta?.kind === 'api')) {
+        const ageMsg = ageDays <= MCI_SHOP_STALE_DAYS
+          ? `${ageDays.toFixed(1)}d old ≤ ${MCI_SHOP_STALE_DAYS}d`
+          : `${ageDays.toFixed(1)}d old > ${MCI_SHOP_STALE_DAYS}d — keeping richer shop capture (refresh with --only mci)`;
         console.log(
-          `• mci: shop API unreachable from here (${e.message}) — kept the ${prevShopMeta.fetchedAt.slice(0, 10)} shop capture (${ageDays.toFixed(1)}d old ≤ ${MCI_SHOP_STALE_DAYS}d)`,
+          `• mci: shop API unreachable from here (${e.message}) — kept the ${prevShopMeta.fetchedAt.slice(0, 10)} shop capture (${ageMsg})`,
         );
         shop = {
           kind: prevShopMeta.kind, fetchedAt: prevShopMeta.fetchedAt,
@@ -1351,7 +1357,7 @@ async function fetchMci() {
         };
       } else {
         console.log(
-          `• mci: shop API unreachable from here (${e.message})${prevShopPacks.length ? ` — shop capture ${Number.isFinite(ageDays) ? `${ageDays.toFixed(0)}d old (> ${MCI_SHOP_STALE_DAYS}d), regressing to the mci.ir page` : 'unusable, regressing to the mci.ir page'}` : ''}`,
+          `• mci: shop API unreachable from here (${e.message})${prevShopPacks.length ? ' — regressing to the mci.ir page' : ''}`,
         );
       }
     }
@@ -1749,7 +1755,7 @@ function irancellPortalPacks(offers) {
       notes.push('به‌همراه اشتراک پلتفرم‌های دیجیتال (فرادرس، فیلیمومدرسه، تاملند، لینگانو، طاقچه و…)');
     }
 
-    const key = `${Math.round(mb)}|${days}|${toman}`;
+    const key = `${Math.round(mb)}|${days}|${toman}|${kind}|${windowLabel || ''}|${hourly ? 'h' : ''}`;
     if (seen.has(key)) continue; // the promo list repeats a few offers verbatim
     seen.add(key);
 
@@ -1885,7 +1891,7 @@ async function fetchIrancell() {
     // strip a previously-stamped twin prefix so ride-along re-stamping stays idempotent
     const baseNote = (p.note || '').replace(/^قیمت ویژه اپلیکیشن ایرانسل من \(وب‌سایت: [^)]* تومان\)(?: · )?/, '');
     const note = twin
-      ? `قیمت ویژه اپلیکیشن ایرانسل من (وب‌سایت: ${faDigits(String(twin.price))} تومان)${baseNote ? ` · ${baseNote}` : ''}`
+      ? `قیمت ویژه اپلیکیشن ایرانسل من (وب‌سایت: ${fmtToman(twin.price)} تومان)${baseNote ? ` · ${baseNote}` : ''}`
       : (baseNote || null);
     merged.push({ ...p, note, portalOnly: true, buyUrl: MY_IRANCELL_PROMO_PAGE });
     if (twin) discountedTwins += 1;
@@ -1980,7 +1986,6 @@ async function fetchIrancellTdlte() {
       const ageDays = prevAt ? (Date.now() - Date.parse(prevAt)) / 86400000 : Infinity;
       if (prev?.packages?.length && ageDays <= IRANCELL_STALE_DAYS) {
         console.log(`• irancell-tdlte: catalog unreachable from here (${e.message}) — kept the ${prevAt.slice(0, 10)} capture (${ageDays.toFixed(1)}d old)`);
-        await writeProvider('irancell-tdlte', prev);
         return;
       }
       throw new Error(`TD-LTE catalog unreachable (${e.message}) and no fresh capture to keep`);
@@ -2176,9 +2181,9 @@ function rightelNameParse(name) {
   if (m) days = +m[1] * 30;
   m = s.match(/(\d+(?:\.\d+)?)\s*ساله/);
   if (m) days = +m[1] * 365;
-  m = s.match(/(\d+(?:\.\d+)?)\s*گیگابایت/);
+  m = s.match(/(\d+(?:\.\d+)?)\s*گیگ(?:ابایت)?/);
   if (m) gb = +m[1];
-  else if ((m = s.match(/(\d+(?:\.\d+)?)\s*مگابایت/))) gb = +m[1] / 1024;
+  else if ((m = s.match(/(\d+(?:\.\d+)?)\s*مگ(?:ابایت)?(?!ابیت)/))) gb = +m[1] / 1024;
   return { gb: Math.round(gb * 10000) / 10000, days };
 }
 
@@ -2343,11 +2348,13 @@ async function fetchRightel() {
       try {
         const prev = JSON.parse(await readFile(path.join(DATA_DIR, 'rightel.json'), 'utf-8'));
         const ageDays = prev.source?.fetchedAt ? (Date.now() - Date.parse(prev.source.fetchedAt)) / 86400000 : Infinity;
-        if (ageDays <= RIGHTEL_STALE_DAYS) {
-          console.log(`• rightel: kept capture from ${prev.source.fetchedAt} (${ageDays.toFixed(1)}d old) — API unreachable from here (${e.message})`);
+        if (ageDays <= RIGHTEL_STALE_DAYS || e.network) {
+          const note = ageDays <= RIGHTEL_STALE_DAYS
+            ? `${ageDays.toFixed(1)}d old`
+            : `${ageDays.toFixed(1)}d old > ${RIGHTEL_STALE_DAYS}d — refresh with: node update/fetch-providers.mjs --only rightel --input <har|json>`;
+          console.log(`• rightel: kept capture from ${prev.source.fetchedAt} (${note}) — API unreachable (${e.message})`);
           return;
         }
-        console.log(`• rightel: capture is ${Number.isFinite(ageDays) ? ageDays.toFixed(1) : '?'}d old — refresh with: node update/fetch-providers.mjs --only rightel --input <har|json>`);
       } catch { /* no previous file */ }
       throw e;
     }
@@ -2355,6 +2362,81 @@ async function fetchRightel() {
   const { rightelDoc, modemDoc } = rightelDocs(items, fetchedAt);
   await writeProvider('rightel', rightelDoc);
   await writeProvider('rightel-tdlte', modemDoc);
+}
+
+/* ─────────── endpoint reachability probe (--probe) ─────────── */
+async function probeRequest(url, { method = 'GET', headers = {}, body = null, ipv4 = false, timeoutMs = 10000 } = {}) {
+  const t0 = Date.now();
+  if (!ipv4) {
+    try {
+      const res = await fetch(url, {
+        method,
+        headers,
+        body: body ?? undefined,
+        redirect: 'manual',
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      const ms = Date.now() - t0;
+      const loc = res.headers.get('location');
+      return { ok: res.ok, status: res.status, ms, ct: res.headers.get('content-type') || '', loc };
+    } catch (e) {
+      return { ok: false, error: `${e.name || 'Error'}: ${e.cause?.code || e.message}`, ms: Date.now() - t0 };
+    }
+  }
+  const https = await import('node:https');
+  return new Promise((resolve) => {
+    const req = https.request(
+      url,
+      { method, family: 4, headers, timeout: timeoutMs },
+      (res) => {
+        res.resume();
+        resolve({
+          ok: (res.statusCode || 0) >= 200 && (res.statusCode || 0) < 300,
+          status: res.statusCode,
+          ms: Date.now() - t0,
+          ct: String(res.headers['content-type'] || ''),
+          loc: res.headers.location ? String(res.headers.location) : null,
+        });
+      },
+    );
+    req.on('timeout', () => req.destroy(new Error('timeout')));
+    req.on('error', (e) => resolve({ ok: false, error: e.code || e.message, ms: Date.now() - t0 }));
+    if (body) req.write(body);
+    req.end();
+  });
+}
+
+async function runProbe() {
+  const targets = [
+    { name: 'samantel (API)', url: 'https://payment.samantel.ir/api/mediator/samantel/', method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'User-Agent': UA }, body: 'method=getpackagebyproduct&productId=1' },
+    { name: 'aptel (public API)', url: APTEL_URL, headers: { Accept: 'application/json', 'x-session-scope': 'site', 'User-Agent': UA } },
+    { name: 'aptel (my.aptel.ir)', url: 'https://my.aptel.ir/', headers: { 'User-Agent': UA } },
+    { name: 'aptel (services.negintel.com)', url: 'https://services.negintel.com/', headers: { 'User-Agent': UA } },
+    { name: 'irancell (mobile web)', url: IRANCELL_URL, headers: { Accept: '*/*', 'User-Agent': UA } },
+    { name: 'irancell (TD-LTE web)', url: IRANCELL_TDLTE_URL, headers: { Accept: '*/*', 'User-Agent': UA } },
+    { name: 'irancell (my.irancell.ir API)', url: 'https://my.irancell.ir/api/catalog/v2/offers?type=data&category=normal', headers: { Accept: 'application/json', 'User-Agent': UA } },
+    { name: 'mci (shop.mci.ir API)', url: `${MCI_SHOP_API}?category=19&page=0&size=16`, headers: { Accept: 'application/json', platform: 'WEB', 'User-Agent': UA } },
+    { name: 'mci (my.mci.ir internet)', url: `${MY_MCI_BASE}/normal/internet`, headers: { Accept: 'application/json', version: '1.33.4', platform: 'WEB', 'User-Agent': UA } },
+    { name: 'mci (my.mci.ir modem)', url: `${MY_MCI_BASE}/normal/modem_bundle`, headers: { Accept: 'application/json', version: '1.33.4', platform: 'WEB', 'User-Agent': UA } },
+    { name: 'mci (mci.ir HTML)', url: MCI_URL, headers: { Accept: 'text/html', 'User-Agent': UA } },
+    { name: 'rightel (auth)', url: RIGHTEL_AUTH, method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json', Origin: RIGHTEL_PAGE, Referer: `${RIGHTEL_PAGE}/`, 'User-Agent': UA }, body: JSON.stringify({ username: 'website' }) },
+    { name: 'rightel (catalog)', url: `${RIGHTEL_API}?d=${Date.now()}`, headers: { Accept: 'application/json', Origin: RIGHTEL_PAGE, Referer: `${RIGHTEL_PAGE}/`, 'User-Agent': UA } },
+    { name: 'tci (tci.ir)', url: 'https://tci.ir/', headers: { Accept: 'text/html', 'User-Agent': UA } },
+    { name: 'asiatech (www.asiatech.ir)', url: 'https://www.asiatech.ir/', headers: { Accept: 'text/html', 'User-Agent': UA } },
+  ];
+
+  const fmt = (r) => r.status != null
+    ? `HTTP ${r.status} (${r.ms}ms${r.loc ? ` -> ${r.loc}` : ''})`
+    : `ERR ${r.error} (${r.ms}ms)`;
+
+  console.log('Probing provider endpoints (default fetch vs IPv4-forced):\n');
+  for (const t of targets) {
+    const [defRes, v4Res] = await Promise.all([
+      probeRequest(t.url, { ...t, ipv4: false }),
+      probeRequest(t.url, { ...t, ipv4: true }),
+    ]);
+    console.log(`• ${t.name.padEnd(32)} | default: ${fmt(defRes).padEnd(28)} | IPv4: ${fmt(v4Res)}`);
+  }
 }
 
 /* ─────────── awaiting-capture providers ─────────── */
@@ -2375,11 +2457,19 @@ const ADAPTERS = {
   asiatech: () => waitingStep('asiatech', 'geo-blocked outside Iran'),
 };
 
+if (probeOnly) {
+  await runProbe();
+  process.exit(0);
+}
+
 await mkdir(DATA_DIR, { recursive: true });
 const results = [];
+const ranFns = new Set();
 for (const [id, fn] of Object.entries(ADAPTERS)) {
   if (only && id !== only) continue;
   if (iranOnly && !IRAN_ONLY_IDS.has(id)) continue;
+  if (!only && ranFns.has(fn)) continue;
+  ranFns.add(fn);
   try { await fn(); results.push([id, true, '']); }
   catch (e) { results.push([id, false, String(e && e.message || e)]); console.error(`✗ ${id}: ${e && e.message || e}`); }
 }

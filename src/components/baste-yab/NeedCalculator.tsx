@@ -7,6 +7,7 @@ import {
   Copy,
   ExternalLink,
   Phone,
+  ShieldAlert,
   Smartphone,
   Sparkles,
   X,
@@ -14,7 +15,7 @@ import {
 
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
-import { useToast } from "@/hooks/use-toast";
+import { useCopyWithToast } from "@/hooks/use-copy-toast";
 import {
   VAT_RATE,
   faDigits,
@@ -35,7 +36,8 @@ interface NeedCalculatorProps {
 interface CalcOption {
   pkg: DerivedPkg;
   count: number;
-  mode: "single" | "parallel" | "sequential";
+  cycles: number;
+  mode: "single" | "parallel" | "sequential" | "multiCycle";
   totalGB: number;
   totalDays: number;
   totalPrice: number;
@@ -54,15 +56,16 @@ export function NeedCalculator({
   embedded = false,
   onClose,
 }: NeedCalculatorProps) {
-  const { toast } = useToast();
-  const [needGB, setNeedGB] = useState(20);
-  const [needDays, setNeedDays] = useState(30);
+  const { copiedId, copyText } = useCopyWithToast();
+  const [gbInput, setGbInput] = useState("20");
+  const [daysInput, setDaysInput] = useState("30");
   const [allowMulti, setAllowMulti] = useState(true);
   const [visibleCount, setVisibleCount] = useState(CALC_PAGE_STEP);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const safeGB = Number.isFinite(needGB) && needGB > 0 ? Math.min(2000, needGB) : 1;
-  const safeDays = Number.isFinite(needDays) && needDays > 0 ? Math.min(365, needDays) : 1;
+  const parsedGB = Number(gbInput);
+  const parsedDays = Number(daysInput);
+  const safeGB = Number.isFinite(parsedGB) && parsedGB > 0 ? Math.min(2000, parsedGB) : 1;
+  const safeDays = Number.isFinite(parsedDays) && parsedDays > 0 ? Math.min(365, parsedDays) : 1;
   const vatFactor = vat ? 1 + VAT_RATE : 1;
 
   const { allOptions, bestSingle, savings } = useMemo(() => {
@@ -76,6 +79,7 @@ export function NeedCalculator({
         const singleOpt: CalcOption = {
           pkg,
           count: 1,
+          cycles: 1,
           mode: "single",
           totalGB: pkg.gb,
           totalDays: pkg.days,
@@ -100,12 +104,20 @@ export function NeedCalculator({
       const count = Math.max(volCount, dayCount);
       if (count > MAX_REPEAT_COUNT) continue;
 
+      const isParallel = pkg.days >= safeDays;
+      const mode: CalcOption["mode"] = isParallel
+        ? "parallel"
+        : volCount <= dayCount
+          ? "sequential"
+          : "multiCycle";
+
       candidates.push({
         pkg,
         count,
-        mode: pkg.days >= safeDays ? "parallel" : "sequential",
+        cycles: isParallel ? 1 : dayCount,
+        mode,
         totalGB: Math.round(pkg.gb * count * 100) / 100,
-        totalDays: pkg.days >= safeDays ? pkg.days : pkg.days * count,
+        totalDays: isParallel ? pkg.days : pkg.days * dayCount,
         totalPrice: pkg.price * vatFactor * count,
       });
     }
@@ -144,19 +156,12 @@ export function NeedCalculator({
     [allOptions, visibleCount],
   );
 
-  const handleCopy = async (uid: string, ussd: string, provider: string) => {
-    try {
-      await navigator.clipboard.writeText(ussd);
-      setCopiedId(uid);
-      toast({
-        title: "کد دستوری کپی شد",
-        description: `${ussd} — ${provider}`,
-      });
-      setTimeout(() => setCopiedId((prev) => (prev === uid ? null : prev)), 1800);
-    } catch {
-      toast({ title: "کپی انجام نشد", description: `کد دستوری: ${ussd}` });
-    }
-  };
+  const handleCopy = (uid: string, ussd: string, provider: string) =>
+    copyText(uid, ussd, {
+      title: "کد دستوری کپی شد",
+      description: `${ussd} — ${provider}`,
+      failDescription: `کد دستوری: ${ussd}`,
+    });
 
   return (
     <section
@@ -206,12 +211,12 @@ export function NeedCalculator({
                 type="number"
                 min={1}
                 max={2000}
-                value={needGB}
+                value={gbInput}
                 onChange={(e) => {
-                  const v = Number(e.target.value);
-                  setNeedGB(Number.isFinite(v) ? Math.max(1, Math.min(2000, v)) : 1);
+                  setGbInput(e.target.value);
                   setVisibleCount(CALC_PAGE_STEP);
                 }}
+                onBlur={() => setGbInput(String(safeGB))}
                 className="fa-num h-9 w-20 rounded-xl bg-card text-center text-sm font-extrabold"
                 dir="ltr"
               />
@@ -224,11 +229,11 @@ export function NeedCalculator({
                 key={g}
                 type="button"
                 onClick={() => {
-                  setNeedGB(g);
+                  setGbInput(String(g));
                   setVisibleCount(CALC_PAGE_STEP);
                 }}
                 className={`fa-num min-h-[32px] rounded-full border px-2.5 text-xs font-bold transition-colors cursor-pointer ${
-                  needGB === g
+                  safeGB === g
                     ? "border-primary bg-primary text-primary-foreground shadow-xs"
                     : "border-border bg-card text-foreground/85 hover:bg-muted"
                 }`}
@@ -251,12 +256,12 @@ export function NeedCalculator({
                 type="number"
                 min={1}
                 max={365}
-                value={needDays}
+                value={daysInput}
                 onChange={(e) => {
-                  const v = Number(e.target.value);
-                  setNeedDays(Number.isFinite(v) ? Math.max(1, Math.min(365, v)) : 1);
+                  setDaysInput(e.target.value);
                   setVisibleCount(CALC_PAGE_STEP);
                 }}
+                onBlur={() => setDaysInput(String(safeDays))}
                 className="fa-num h-9 w-20 rounded-xl bg-card text-center text-sm font-extrabold"
                 dir="ltr"
               />
@@ -269,11 +274,11 @@ export function NeedCalculator({
                 key={d}
                 type="button"
                 onClick={() => {
-                  setNeedDays(d);
+                  setDaysInput(String(d));
                   setVisibleCount(CALC_PAGE_STEP);
                 }}
                 className={`fa-num min-h-[32px] rounded-full border px-2.5 text-xs font-bold transition-colors cursor-pointer ${
-                  needDays === d
+                  safeDays === d
                     ? "border-primary bg-primary text-primary-foreground shadow-xs"
                     : "border-border bg-card text-foreground/85 hover:bg-muted"
                 }`}
@@ -316,7 +321,9 @@ export function NeedCalculator({
                   ? "تک‌بسته"
                   : opt.mode === "parallel"
                     ? `${faDigits(opt.count)} عدد هم‌زمان`
-                    : `${faDigits(opt.count)} دوره پشت‌سرهم`;
+                    : opt.mode === "sequential"
+                      ? `${faDigits(opt.count)} دوره پشت‌سرهم`
+                      : `${faDigits(opt.count)} بسته (${faDigits(opt.cycles)} دوره)`;
 
               return (
                 <div
@@ -379,6 +386,13 @@ export function NeedCalculator({
                       </div>
                     )}
 
+                    {opt.pkg.domesticOnly && (
+                      <div className="inline-flex items-center gap-1 rounded-md bg-amber-500/12 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                        <ShieldAlert className="h-3 w-3 shrink-0" />
+                        <span>فقط اینترنت داخلی</span>
+                      </div>
+                    )}
+
                     {opt.pkg.portalOnly && (
                       <div
                         className="inline-flex items-center gap-1 text-[11px] font-semibold"
@@ -387,6 +401,10 @@ export function NeedCalculator({
                         <Smartphone className="h-3 w-3 shrink-0" />
                         <span>{opt.pkg.portalLabel ?? "فروش فقط از اپ اپراتور"}</span>
                       </div>
+                    )}
+
+                    {opt.pkg.note && (
+                      <p className="text-[11px] leading-4 text-muted-foreground">{opt.pkg.note}</p>
                     )}
                   </div>
 

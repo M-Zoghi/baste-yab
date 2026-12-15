@@ -270,19 +270,20 @@ function getServerSnapshot(): BasteYabState {
   return SERVER_STATE;
 }
 
+function handlePopState() {
+  clientState = readStateFromEnvironment();
+  for (const l of listeners) l();
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const onPopState = () => {
-    clientState = readStateFromEnvironment();
-    for (const l of listeners) l();
-  };
   if (listeners.size === 1 && typeof window !== "undefined") {
-    window.addEventListener("popstate", onPopState);
+    window.addEventListener("popstate", handlePopState);
   }
   return () => {
     listeners.delete(listener);
     if (listeners.size === 0 && typeof window !== "undefined") {
-      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("popstate", handlePopState);
     }
   };
 }

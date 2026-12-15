@@ -44,6 +44,7 @@ interface ActiveFilterChipsProps {
   hidePortalOnly: boolean;
   onClearHidePortalOnly: () => void;
   includedRestrictions: Set<RestrictionTag>;
+  restrictionCounts?: Record<RestrictionTag, number>;
   onToggleRestriction: (tag: RestrictionTag) => void;
   sort: SortKey;
   onResetSort: () => void;
@@ -67,7 +68,7 @@ const EXCLUDED_RESTR_LABEL: Record<RestrictionTag, string> = {
   night: "بدون شبانه",
   morning: "بدون صبحانت",
   hourly: "بدون ساعتی",
-  domestic: "بدون انارستان",
+  domestic: "بدون اینترنت داخلی",
   newUser: "بدون مشترک جدید",
   youth: "بدون زیر ۲۸ سال",
 };
@@ -98,6 +99,7 @@ export function ActiveFilterChips({
   hidePortalOnly,
   onClearHidePortalOnly,
   includedRestrictions,
+  restrictionCounts,
   onToggleRestriction,
   sort,
   onResetSort,
@@ -231,6 +233,7 @@ export function ActiveFilterChips({
   }
 
   for (const opt of RESTRICTION_OPTIONS) {
+    if (restrictionCounts && (restrictionCounts[opt.key] ?? 0) === 0) continue;
     if (!includedRestrictions.has(opt.key)) {
       chips.push({
         id: `ex-${opt.key}`,

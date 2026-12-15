@@ -184,17 +184,11 @@ export default function Page() {
 
   const countByCat = useMemo(() => {
     const m: Record<Category, number> = { home: 0, mobile: 0 };
-    for (const p of allLive) {
-      const c = ENTRIES.find((e) => e.key === p.entryKey)?.category;
-      if (c) m[c] += 1;
-    }
+    for (const p of allLive) m[p.category] += 1;
     return m;
   }, [allLive]);
 
-  const inCat = useMemo(
-    () => allLive.filter((p) => ENTRIES.find((e) => e.key === p.entryKey)?.category === cat),
-    [allLive, cat],
-  );
+  const inCat = useMemo(() => allLive.filter((p) => p.category === cat), [allLive, cat]);
 
   const provCounts = useMemo(() => {
     const m: Record<string, number> = {};
@@ -389,7 +383,7 @@ export default function Page() {
     (onlyDisc ? 1 : 0) +
     (hideFree ? 1 : 0) +
     (hidePortalOnly ? 1 : 0) +
-    ALL_RESTRICTION_TAGS.filter((t) => !includedRestrictions.has(t)).length +
+    ALL_RESTRICTION_TAGS.filter((t) => (restrictionCounts[t] ?? 0) > 0 && !includedRestrictions.has(t)).length +
     (provSel.size !== liveEntries.length ? 1 : 0) +
     (sort !== "best" ? 1 : 0) +
     (kinds.size !== DEFAULT_KINDS.length || DEFAULT_KINDS.some((k) => !kinds.has(k)) ? 1 : 0);
@@ -486,7 +480,6 @@ export default function Page() {
     query,
     onQueryChange: (q: string) => updateState((prev) => ({ ...prev, query: q })),
     liveEntries,
-    awaitingEntries,
     provSel,
     onToggleProvider: toggleProvider,
     onSelectAllProviders: () =>
@@ -553,6 +546,7 @@ export default function Page() {
     onClearHidePortalOnly: () =>
       updateState((prev) => ({ ...prev, hidePortalOnly: false })),
     includedRestrictions,
+    restrictionCounts,
     onToggleRestriction: toggleRestriction,
     sort,
     onResetSort: () => updateState((prev) => ({ ...prev, sort: "best" })),
@@ -1284,10 +1278,8 @@ export default function Page() {
                     </TooltipTrigger>
                     <TooltipContent side="bottom">معیار فعال: {unitLong}</TooltipContent>
                   </Tooltip>
-                </TooltipProvider>
 
-                {/* VAT Toggle Button */}
-                <TooltipProvider>
+                  {/* VAT Toggle Button */}
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <button

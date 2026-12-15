@@ -163,7 +163,7 @@ export const ENTRIES: Entry[] = [
     site: "https://mci.ir", buyUrl: "https://shop.mci.ir/products/19/internet-package",
     status: "live", doc: DOCS.mci,
     updateMode: "hybrid",
-    updateNote: "ادغام فروشگاه + پنل همراه من (۶۸ بسته): دستی از ایران · صفحه اصلی: خودکار روزانه",
+    updateNote: "ادغام فروشگاه + پنل همراه من (۷۳ بسته): دستی از ایران · صفحه اصلی: خودکار روزانه",
   },
   {
     key: "samantel", nameFa: "سامانتل", nameEn: "Samantel", category: "mobile",
@@ -187,7 +187,7 @@ export const ENTRIES: Entry[] = [
     site: "https://www.irancell.ir", buyUrl: "https://irancell.ir/o/1001/mobile-internet-packages",
     status: "live", doc: DOCS.irancell,
     updateMode: "hybrid",
-    updateNote: "ادغام وب‌سایت + اپ ایرانسل‌من (۸۸ بسته): سایت خودکار روزانه · اپ دستی با HAR (نیازمند ورود)",
+    updateNote: "ادغام وب‌سایت + اپ ایرانسل‌من (۹۳ بسته): سایت خودکار روزانه · اپ دستی با HAR (نیازمند ورود)",
   },
   {
     key: "rightel", nameFa: "رایتل", nameEn: "Rightel", category: "mobile",
@@ -232,6 +232,7 @@ const FALLBACK_PORTAL_LABEL = { badge: "فروش فقط از اپ اپراتور
 
 export interface DerivedPkg extends Pkg {
   entryKey: string;
+  category: Category;
   providerName: string;
   providerAccent: string;
   homeTech: HomeTech | null;
@@ -250,13 +251,14 @@ export interface DerivedPkg extends Pkg {
 export interface Row extends DerivedPkg {
   value: number;        // active metric value (with VAT factor applied)
   perGB: number;        // raw ت/گیگ (no VAT)
-  perGBDay: number;     // raw ت/(گیگ×روز) (no VAT)
+  perGBDay: number | null; // raw ت/(گیگ×روز) (no VAT)
   rank: number;
   count: number;
   worsePct: number | null; // vs best PAID (free packs rank first)
   isBest: boolean;
   isWorst: boolean;
   isFree: boolean;
+  t?: number;
 }
 
 /** Samantel Friday ("جمعه") 40% discount applies on payment.samantel.ir/package after entering a Samantel number. */
@@ -361,6 +363,7 @@ export function allPackages(opts?: { samantelFriday?: boolean }): DerivedPkg[] {
         portalNote: portalInfo ? portalInfo.note ?? null : null,
         restrictions,
         entryKey: e.key,
+        category: e.category,
         providerName: e.nameFa,
         providerAccent: e.accent,
         homeTech: e.homeTech ?? null,
@@ -392,6 +395,27 @@ export function rankRows(list: DerivedPkg[], opts: RankOpts): Row[] {
         ? (p.price * f) / (p.gb * p.days)
         : Infinity;
 
+  // Value rank, min, and max are always based on the active value metric, even when sorted by price/gb/days.
+  const valueOrder = [...list].sort((a, b) => val(a) - val(b));
+  const valueRankByItem = new Map<DerivedPkg, number>();
+  let prevVal: number | null = null;
+  let prevRank = 0;
+  valueOrder.forEach((p, idx) => {
+    const v = val(p);
+    const rank =
+      idx > 0 && prevVal != null && Math.abs(v - prevVal) < 1e-9 ? prevRank : idx + 1;
+    prevVal = v;
+    prevRank = rank;
+    valueRankByItem.set(p, rank);
+  });
+
+  const values = valueOrder.map(val);
+  const paid = values.filter((v) => v > 0 && isFinite(v));
+  const refMin = paid.length ? paid[0] : 0;
+  const min = values.length ? values[0] : 0;
+  const finiteValues = values.filter((v) => isFinite(v));
+  const max = finiteValues.length ? finiteValues[finiteValues.length - 1] : 0;
+
   const cmp =
     opts.sort === "best"
       ? (a: DerivedPkg, b: DerivedPkg) => val(a) - val(b)
@@ -401,40 +425,26 @@ export function rankRows(list: DerivedPkg[], opts: RankOpts): Row[] {
           ? (a: DerivedPkg, b: DerivedPkg) => b.gb - a.gb
           : (a: DerivedPkg, b: DerivedPkg) => b.days - a.days;
 
-  const sorted = [...list].sort(cmp);
-  const values = sorted.map(val);
-  const paid = values.filter((v) => v > 0 && isFinite(v));
-  const refMin = paid.length ? Math.min(...paid) : 0;
-  const min = values.length ? Math.min(...values) : 0;
-  const max = values.length ? Math.max(...values) : 0;
+  const sorted = opts.sort === "best" ? valueOrder : [...list].sort(cmp);
 
-  const rows: Row[] = [];
-  let prev: number | null = null;
-  sorted.forEach((p, i) => {
+  return sorted.map((p) => {
     const v = val(p);
-    const rank =
-      i > 0 && prev != null && Math.abs(v - prev) < 1e-9 ? rows[i - 1].rank : i + 1;
-    prev = v;
-    rows.push({
+    const rank = valueRankByItem.get(p) ?? 1;
+    return {
       ...p,
       perGB: p.price / p.gb,
-      perGBDay: p.days > 0 ? p.price / (p.gb * p.days) : null as unknown as number,
+      perGBDay: p.days > 0 ? p.price / (p.gb * p.days) : null,
       value: v,
       rank,
       count: sorted.length,
       worsePct: v > 0 && refMin > 0 ? (v / refMin - 1) * 100 : null,
       isBest: rank === 1,
       isWorst:
-        sorted.length >= 5 && i === sorted.length - 1 && isFinite(max) && Math.abs(v - max) < 1e-9,
+        sorted.length >= 5 && isFinite(v) && isFinite(max) && Math.abs(v - max) < 1e-9,
       isFree: p.price === 0,
-    });
+      t: max > min && isFinite(v) ? Math.min(1, Math.max(0, (v - min) / (max - min))) : 0,
+    };
   });
-  // colour scale position (0 = best, 1 = worst) for the value bar
-  for (const r of rows) {
-    (r as Row & { t?: number }).t =
-      max > min && isFinite(r.value) ? Math.min(1, Math.max(0, (r.value - min) / (max - min))) : 0;
-  }
-  return rows;
 }
 
 /* ── formatting helpers (Persian digits + separators) ── */

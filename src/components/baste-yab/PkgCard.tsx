@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Award, Check, Copy, ExternalLink, Gift, Info, Phone, Scale, ShieldAlert, Smartphone } from "lucide-react";
 
 import {
@@ -13,7 +12,7 @@ import {
   type Metric,
   type Row,
 } from "@/lib/providers";
-import { useToast } from "@/hooks/use-toast";
+import { useCopyWithToast } from "@/hooks/use-copy-toast";
 import { KIND_LABEL, accentBadgeStyle, ussdTelHref, valueBadgeStyle, valueColor } from "./helpers";
 
 interface PkgCardProps {
@@ -35,32 +34,23 @@ export function PkgCard({
   canCompare,
   onToggleCompare,
 }: PkgCardProps) {
-  const { toast } = useToast();
-  const [copied, setCopied] = useState(false);
+  const { copiedId, copyText } = useCopyWithToast();
 
   const price = r.price * (vat ? 1 + VAT_RATE : 1);
   const old = r.oldPrice != null ? r.oldPrice * (vat ? 1 + VAT_RATE : 1) : null;
   const t = r.t ?? 0;
   const uid = `${r.entryKey}:${r.id}`;
+  const copied = copiedId === uid;
   const meterColor = valueColor(t, dark);
   const rankBadgeStyle = valueBadgeStyle(t, dark);
 
-  const handleCopyUssd = async () => {
+  const handleCopyUssd = () => {
     if (!r.ussd) return;
-    try {
-      await navigator.clipboard.writeText(r.ussd);
-      setCopied(true);
-      toast({
-        title: "کد دستوری کپی شد",
-        description: `${r.ussd} — ${r.providerName}`,
-      });
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      toast({
-        title: "کپی انجام نشد",
-        description: `کد دستوری: ${r.ussd}`,
-      });
-    }
+    void copyText(uid, r.ussd, {
+      title: "کد دستوری کپی شد",
+      description: `${r.ussd} — ${r.providerName}`,
+      failDescription: `کد دستوری: ${r.ussd}`,
+    });
   };
 
   return (
