@@ -16,17 +16,17 @@
   "source": {
     "kind": "api",
     "endpoint": "ادغام دو منبع: کاتالوگ عمومی irancell.ir/e/products (خودکار) + اپلیکیشن ایرانسل‌من my.irancell.ir (فقط HAR، نیازمند ورود)",
-    "fetchedAt": "2026-12-15T11:26:29.461Z",
+    "fetchedAt": "2026-12-15T12:07:14.862Z",
     "parts": {
       "web": {
         "kind": "api",
         "endpoint": "GET irancell.ir/e/products/5e16bf95d11fd7209ba56b20 (public catalog JSON)",
-        "fetchedAt": "2026-12-15T11:26:29.461Z"
+        "fetchedAt": "2026-12-15T12:07:14.862Z"
       },
       "portal": {
         "kind": "har",
         "endpoint": "GET my.irancell.ir/api/catalog/v2/offers (normal + promo) — کاتالوگ اپ ایرانسل‌من؛ API از خارج ایران در دسترس است ولی نیازمند توکن ورود است (بروزرسانی با HAR)",
-        "fetchedAt": "2026-12-15T11:26:06.801Z"
+        "fetchedAt": "2026-12-15T12:06:45.071Z"
       }
     }
   },
@@ -49,7 +49,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "شبانه (۲ تا ۷ صبح)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -66,7 +66,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "شبانه (۲ تا ۷ صبح)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -128,7 +128,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "شبانه (۲ تا ۷ صبح)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -159,7 +159,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "شبانه (۲ تا ۷ صبح)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -221,7 +221,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "صبحانه (۶ صبح تا ۱۲ ظهر)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -238,7 +238,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "شبانه (۲ تا ۷ صبح)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -255,7 +255,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "صبحانه (۶ صبح تا ۱۲ ظهر)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -272,7 +272,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "صبحانه (۶ صبح تا ۱۲ ظهر)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -289,7 +289,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "اعتبار مصرف: ۱۸۰ دقیقه از فعال‌سازی",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -354,7 +354,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "ترکیبی: ۲۰۲۶ دقیقه مکالمه درون‌شبکه · قابل استفاده در سرویس‌های ورزشی (آپارات‌اسپرت، آنتن، آی‌اسپورت، ورزش۳، فوتبال۳۶۰)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -388,7 +388,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "ترکیبی: ۲۰۲۶ دقیقه مکالمه درون‌شبکه · قابل استفاده در سرویس‌های ورزشی (آپارات‌اسپرت، آنتن، آی‌اسپورت، ورزش۳، فوتبال۳۶۰)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -453,7 +453,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "اعتبار مصرف: ۶۰ دقیقه از فعال‌سازی",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -470,7 +470,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -487,7 +487,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "قیمت ویژه اپلیکیشن ایرانسل من (وب‌سایت: ۷۳٬۳۴۰ تومان)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -504,7 +504,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "قیمت ویژه اپلیکیشن ایرانسل من (وب‌سایت: ۶۲٬۶۶۰ تومان)",
-      "lastSeen": "2026-12-15T11:26:02.925Z",
+      "lastSeen": "2026-12-15T12:06:41.311Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -521,7 +521,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -538,7 +538,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -555,7 +555,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -589,7 +589,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -606,7 +606,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "قیمت ویژه اپلیکیشن ایرانسل من (وب‌سایت: ۱۹٬۶۴۰ تومان)",
-      "lastSeen": "2026-12-15T11:26:02.925Z",
+      "lastSeen": "2026-12-15T12:06:41.311Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -640,7 +640,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -674,7 +674,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "قیمت ویژه اپلیکیشن ایرانسل من (وب‌سایت: ۴۲٬۶۱۰ تومان)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -803,7 +803,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -820,7 +820,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "قیمت ویژه اپلیکیشن ایرانسل من (وب‌سایت: ۲۸٬۹۳۰ تومان)",
-      "lastSeen": "2026-12-15T11:26:02.925Z",
+      "lastSeen": "2026-12-15T12:06:41.311Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -924,7 +924,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "اعتبار مصرف: ۶۰ دقیقه از فعال‌سازی",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -941,7 +941,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -972,7 +972,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -1045,7 +1045,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -1062,7 +1062,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -1124,7 +1124,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -1141,7 +1141,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "قیمت ویژه اپلیکیشن ایرانسل من (وب‌سایت: ۳۷٬۱۸۰ تومان)",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -1158,7 +1158,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:02.925Z",
+      "lastSeen": "2026-12-15T12:06:41.311Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -1189,7 +1189,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:02.925Z",
+      "lastSeen": "2026-12-15T12:06:41.311Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -1237,7 +1237,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "اعتبار مصرف: ۶۰ دقیقه از فعال‌سازی",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -1285,7 +1285,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -1358,7 +1358,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "اعتبار مصرف: ۶۰ دقیقه از فعال‌سازی",
-      "lastSeen": "2026-12-15T11:26:06.801Z",
+      "lastSeen": "2026-12-15T12:06:45.071Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -1375,7 +1375,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:02.925Z",
+      "lastSeen": "2026-12-15T12:06:41.311Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },
@@ -1392,7 +1392,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-15T11:26:02.925Z",
+      "lastSeen": "2026-12-15T12:06:41.311Z",
       "portalOnly": true,
       "buyUrl": "https://my.irancell.ir/dlp?id=proi"
     },

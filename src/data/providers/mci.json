@@ -16,17 +16,17 @@
   "source": {
     "kind": "api",
     "endpoint": "ادغام دو منبع: فروشگاه رسمی shop.mci.ir/api/search/v1/products?category=19 + پنل همراه‌من my.mci.ir (کاتالوگ عمومی، بدون احراز هویت)",
-    "fetchedAt": "2026-12-15T11:26:23.539Z",
+    "fetchedAt": "2026-12-15T12:07:15.316Z",
     "parts": {
       "shop": {
         "kind": "api",
         "endpoint": "GET shop.mci.ir/api/search/v1/products?category=19 (paginated) — فروشگاه رسمی همراه اول",
-        "fetchedAt": "2026-12-15T11:26:23.539Z"
+        "fetchedAt": "2026-12-15T12:07:15.316Z"
       },
       "portal": {
         "kind": "api",
         "endpoint": "GET my.mci.ir/api/unit/v1/customer/units/normal/internet — پنل همراه‌من (کاتالوگ عمومی، بدون احراز هویت؛ شماره خط فقط از تنظیمات محلی و در خروجی ثبت نمی‌شود)",
-        "fetchedAt": "2026-12-03T22:54:04.512Z"
+        "fetchedAt": "2026-12-15T12:07:15.316Z"
       }
     }
   },
@@ -49,7 +49,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "مصرف نامحدود (سقف مصرف منصفانه ۱۰ گیگابایت) · قابل استفاده از ۲ تا ۷ صبح",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -66,7 +66,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "مصرف نامحدود (سقف مصرف منصفانه ۲۰ گیگابایت) · قابل استفاده از ۲ تا ۷ صبح",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -83,7 +83,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "مصرف نامحدود (سقف مصرف منصفانه ۸۰ گیگابایت) · قابل استفاده از ۲ تا ۹ صبح",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -100,7 +100,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "قابل استفاده از ۶ تا ۱۲ ظهر",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -117,7 +117,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "قابل استفاده از ۶ تا ۱۲ ظهر",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -134,7 +134,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "قابل استفاده از ۶ تا ۱۲ ظهر",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -151,7 +151,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "قابل استفاده از ۶ تا ۱۲ ظهر",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -168,7 +168,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -185,7 +185,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -202,7 +202,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -219,7 +219,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -294,7 +294,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "ویژه اپلیکیشن روبیکا — فقط ترافیک داخلی",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -326,7 +326,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "ویژه اپلیکیشن روبیکا — فقط ترافیک داخلی",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -374,7 +374,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "ویژه اپلیکیشن روبیکا — فقط ترافیک داخلی",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -486,7 +486,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "ویژه اپلیکیشن روبیکا — فقط ترافیک داخلی",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -634,7 +634,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "ترکیبی: اینترنت + مکالمه و پیامک نامحدود (با حد مصرف روزانه و سیاست مصرف منصفانه)",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -667,6 +667,23 @@
       "note": null
     },
     {
+      "id": "mci-my-4fee52e4",
+      "title": "بسته اینترنت بلندمدت ۱۲۰ روزه ۱۹ گیگابایت (فعالسازی همزمان، تمام بها)، به همراه اشتراک سرویس دیجیتال",
+      "kind": "internet",
+      "gb": 19,
+      "days": 120,
+      "price": 212500,
+      "oldPrice": null,
+      "discountPct": null,
+      "group": null,
+      "regulatoryCode": null,
+      "ussd": null,
+      "note": null,
+      "lastSeen": "2026-12-15T12:07:15.316Z",
+      "portalOnly": true,
+      "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
+    },
+    {
       "id": "mci-my-52887926",
       "title": "بسته اینترنت ۳ روزه ۱ گیگابایت ویژه روبیکا",
       "kind": "internet",
@@ -680,7 +697,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": "ویژه اپلیکیشن روبیکا — فقط ترافیک داخلی",
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -740,7 +757,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -799,7 +816,58 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
+      "portalOnly": true,
+      "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
+    },
+    {
+      "id": "mci-my-ed656393",
+      "title": "بسته اینترنت ۹۰ روزه ۱۲۰ گیگابایت به همراه اشتراک فیلیمو (تا اتمام بسته اینترنت)",
+      "kind": "internet",
+      "gb": 120,
+      "days": 90,
+      "price": 1568000,
+      "oldPrice": null,
+      "discountPct": null,
+      "group": null,
+      "regulatoryCode": null,
+      "ussd": null,
+      "note": null,
+      "lastSeen": "2026-12-15T12:07:15.316Z",
+      "portalOnly": true,
+      "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
+    },
+    {
+      "id": "mci-my-ca8f2ef6",
+      "title": "بسته اینترنت بلندمدت ۹۰ روزه ۱۱ گیگابایت (فعالسازی همزمان، تمام بها)، به همراه اشتراک سرویس دیجیتال",
+      "kind": "internet",
+      "gb": 11,
+      "days": 90,
+      "price": 144900,
+      "oldPrice": null,
+      "discountPct": null,
+      "group": null,
+      "regulatoryCode": null,
+      "ussd": null,
+      "note": null,
+      "lastSeen": "2026-12-15T12:07:15.316Z",
+      "portalOnly": true,
+      "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
+    },
+    {
+      "id": "mci-my-acadda99",
+      "title": "بسته اینترنت ۳۰ روزه ۴۵ گیگابایت به همراه اشتراک فیلیمو (تا اتمام بسته اینترنت)",
+      "kind": "internet",
+      "gb": 45,
+      "days": 30,
+      "price": 598000,
+      "oldPrice": null,
+      "discountPct": null,
+      "group": null,
+      "regulatoryCode": null,
+      "ussd": null,
+      "note": null,
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -816,7 +884,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -878,6 +946,23 @@
       "note": "ویژه سیم‌کارت انارستان · فقط اینترنت داخلی"
     },
     {
+      "id": "mci-my-d5f65529",
+      "title": "بسته اینترنت ۹۰ روزه ۸۵ گیگابایت به همراه اشتراک فیلیمو (تا اتمام بسته اینترنت)",
+      "kind": "internet",
+      "gb": 85,
+      "days": 90,
+      "price": 1210000,
+      "oldPrice": null,
+      "discountPct": null,
+      "group": null,
+      "regulatoryCode": null,
+      "ussd": null,
+      "note": null,
+      "lastSeen": "2026-12-15T12:07:15.316Z",
+      "portalOnly": true,
+      "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
+    },
+    {
       "id": "mci-my-72d16a96",
       "title": "بسته اینترنت ۱۸۰ روزه ۱۴۰ گیگابایت به همراه اشتراک فیلیمو (تا اتمام بسته اینترنت)",
       "kind": "internet",
@@ -890,7 +975,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -922,7 +1007,7 @@
       "regulatoryCode": null,
       "ussd": null,
       "note": null,
-      "lastSeen": "2026-12-03T22:54:04.512Z",
+      "lastSeen": "2026-12-15T12:07:15.316Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
@@ -939,6 +1024,23 @@
       "regulatoryCode": "535074266873",
       "ussd": null,
       "note": null
+    },
+    {
+      "id": "mci-my-ed7abc14",
+      "title": "بسته اینترنت ۳۰ روزه ۲۰ گیگابایت به همراه اشتراک فیلیمو (تا اتمام بسته اینترنت)",
+      "kind": "internet",
+      "gb": 20,
+      "days": 30,
+      "price": 315000,
+      "oldPrice": null,
+      "discountPct": null,
+      "group": null,
+      "regulatoryCode": null,
+      "ussd": null,
+      "note": null,
+      "lastSeen": "2026-12-15T12:07:15.316Z",
+      "portalOnly": true,
+      "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
     },
     {
       "id": "mci-735512",
