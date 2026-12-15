@@ -16,12 +16,12 @@
   "source": {
     "kind": "api",
     "endpoint": "ادغام دو منبع: فروشگاه رسمی shop.mci.ir/api/search/v1/products?category=19 + پنل همراه‌من my.mci.ir (کاتالوگ عمومی، بدون احراز هویت)",
-    "fetchedAt": "2026-12-03T22:59:47.244Z",
+    "fetchedAt": "2026-12-15T11:26:23.539Z",
     "parts": {
       "shop": {
         "kind": "api",
         "endpoint": "GET shop.mci.ir/api/search/v1/products?category=19 (paginated) — فروشگاه رسمی همراه اول",
-        "fetchedAt": "2026-12-03T22:59:47.244Z"
+        "fetchedAt": "2026-12-15T11:26:23.539Z"
       },
       "portal": {
         "kind": "api",
@@ -86,20 +86,6 @@
       "lastSeen": "2026-12-03T22:54:04.512Z",
       "portalOnly": true,
       "buyUrl": "https://my.mci.ir/panel/packages/list/internet"
-    },
-    {
-      "id": "mci-735485",
-      "title": "بسته اینترنت صبحانت ۱۲ گیگابایت سی روزه (۶ صبح تا ۱۲ ظهر)",
-      "kind": "internet",
-      "gb": 12,
-      "days": 30,
-      "price": 18970,
-      "oldPrice": null,
-      "discountPct": null,
-      "group": null,
-      "regulatoryCode": null,
-      "ussd": null,
-      "note": "صبحانت — قابل استفاده از ۶ صبح تا ۱۲ ظهر"
     },
     {
       "id": "mci-my-d9a18e11",

@@ -16,7 +16,7 @@
   "source": {
     "kind": "api",
     "endpoint": "POST /api/mediator/samantel/ (getpackagebyproduct, productId=1)",
-    "fetchedAt": "2026-12-14T19:15:03.750Z"
+    "fetchedAt": "2026-12-15T11:26:22.948Z"
   },
   "prices": {
     "unit": "toman",
@@ -32,7 +32,7 @@
       "price": 129000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌شبانه",
+      "group": "بسته ‌های شبانه",
       "regulatoryCode": "534105",
       "ussd": null,
       "note": "شبانه"
@@ -46,7 +46,7 @@
       "price": 91000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌شبانه",
+      "group": "بسته ‌های شبانه",
       "regulatoryCode": "534105",
       "ussd": null,
       "note": "شبانه"
@@ -60,7 +60,7 @@
       "price": 1310000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268015",
       "ussd": null,
       "note": null
@@ -74,7 +74,7 @@
       "price": 3500000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268016",
       "ussd": null,
       "note": null
@@ -88,7 +88,7 @@
       "price": 675000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268013",
       "ussd": null,
       "note": null
@@ -102,7 +102,7 @@
       "price": 750000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268014",
       "ussd": null,
       "note": null
@@ -116,7 +116,7 @@
       "price": 469000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268012",
       "ussd": null,
       "note": null
@@ -130,7 +130,7 @@
       "price": 357000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268011",
       "ussd": null,
       "note": null
@@ -144,7 +144,7 @@
       "price": 187000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268010",
       "ussd": null,
       "note": null
@@ -158,7 +158,7 @@
       "price": 160000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268008",
       "ussd": null,
       "note": null
@@ -172,7 +172,7 @@
       "price": 160000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268009",
       "ussd": null,
       "note": null
@@ -186,7 +186,7 @@
       "price": 2180000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌نذر آب",
+      "group": "بسته ‌های نذر آب",
       "regulatoryCode": "534067",
       "ussd": null,
       "note": null
@@ -200,7 +200,7 @@
       "price": 110000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268007",
       "ussd": null,
       "note": null
@@ -214,7 +214,7 @@
       "price": 158000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌نذر آب",
+      "group": "بسته ‌های نذر آب",
       "regulatoryCode": "534067",
       "ussd": null,
       "note": null
@@ -228,7 +228,7 @@
       "price": 343000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌نذر آب",
+      "group": "بسته ‌های نذر آب",
       "regulatoryCode": "534067",
       "ussd": null,
       "note": null
@@ -242,7 +242,7 @@
       "price": 147000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268005",
       "ussd": null,
       "note": null
@@ -256,7 +256,7 @@
       "price": 294000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268006",
       "ussd": null,
       "note": null
@@ -270,7 +270,7 @@
       "price": 59000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268002",
       "ussd": null,
       "note": null
@@ -284,7 +284,7 @@
       "price": 118000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268003",
       "ussd": null,
       "note": null
@@ -298,7 +298,7 @@
       "price": 45500,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268000",
       "ussd": null,
       "note": null
@@ -312,7 +312,7 @@
       "price": 16000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264267997",
       "ussd": null,
       "note": null
@@ -326,7 +326,7 @@
       "price": 49000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268001",
       "ussd": null,
       "note": null
@@ -340,7 +340,7 @@
       "price": 17000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌عمومی",
+      "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264267999",
       "ussd": null,
       "note": null
@@ -354,7 +354,7 @@
       "price": 9750000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌رومینگ",
+      "group": "بسته ‌های رومینگ",
       "regulatoryCode": null,
       "ussd": null,
       "note": null
@@ -368,7 +368,7 @@
       "price": 2600000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌رومینگ",
+      "group": "بسته ‌های رومینگ",
       "regulatoryCode": null,
       "ussd": null,
       "note": null
@@ -382,7 +382,7 @@
       "price": 1400000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌رومینگ",
+      "group": "بسته ‌های رومینگ",
       "regulatoryCode": null,
       "ussd": null,
       "note": null
@@ -396,7 +396,7 @@
       "price": 525000,
       "oldPrice": null,
       "discountPct": null,
-      "group": "بسته های‌رومینگ",
+      "group": "بسته ‌های رومینگ",
       "regulatoryCode": null,
       "ussd": null,
       "note": null
