@@ -16,7 +16,7 @@
   "source": {
     "kind": "api",
     "endpoint": "POST /api/mediator/samantel/ (getpackagebyproduct, productId=1)",
-    "fetchedAt": "2026-12-15T23:06:15.872Z"
+    "fetchedAt": "2026-12-16T14:23:20.358Z"
   },
   "prices": {
     "unit": "toman",
