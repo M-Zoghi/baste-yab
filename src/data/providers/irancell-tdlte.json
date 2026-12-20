@@ -16,7 +16,7 @@
   "source": {
     "kind": "api",
     "endpoint": "GET irancell.ir/e/products/5e16bfacd11fd7209ba56b22 (public TD-LTE catalog JSON)",
-    "fetchedAt": "2026-12-19T09:13:15.444Z"
+    "fetchedAt": "2026-12-20T09:23:21.656Z"
   },
   "prices": {
     "unit": "toman",
