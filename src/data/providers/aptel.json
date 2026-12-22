@@ -16,12 +16,12 @@
   "source": {
     "kind": "api",
     "endpoint": "GET www.aptel.ir/api/ep/query?scope=public",
-    "fetchedAt": "2026-12-21T10:34:42.052Z",
+    "fetchedAt": "2026-12-22T10:13:51.234Z",
     "parts": {
       "public": {
         "kind": "api",
         "endpoint": "GET www.aptel.ir/api/ep/query?scope=public (کاتالوگ عمومی، بدون ورود)",
-        "fetchedAt": "2026-12-21T10:34:42.052Z"
+        "fetchedAt": "2026-12-22T10:13:51.234Z"
       },
       "portal": {
         "kind": "har",
@@ -728,7 +728,7 @@
       "kind": "roaming",
       "gb": 5,
       "days": 30,
-      "price": 750000,
+      "price": 1250000,
       "oldPrice": null,
       "discountPct": null,
       "group": null,
@@ -765,20 +765,6 @@
       "note": "رومینگ ترکیه"
     },
     {
-      "id": "aptel-20968",
-      "title": "عراق ۱ گیگ ۳۰ روزه",
-      "kind": "roaming",
-      "gb": 1,
-      "days": 30,
-      "price": 300000,
-      "oldPrice": null,
-      "discountPct": null,
-      "group": null,
-      "regulatoryCode": null,
-      "ussd": "*99*3*5*2#",
-      "note": "رومینگ عراق"
-    },
-    {
       "id": "aptel-20854",
       "title": "ترکیه ۵ گیگ ۳۰ روزه",
       "kind": "roaming",
@@ -807,12 +793,12 @@
       "note": "رومینگ ترکیه"
     },
     {
-      "id": "aptel-20967",
-      "title": "عراق ۳۰۰ مگ ۳۰ روزه",
+      "id": "aptel-20968",
+      "title": "عراق ۱ گیگ ۳۰ روزه",
       "kind": "roaming",
-      "gb": 0.293,
+      "gb": 1,
       "days": 30,
-      "price": 150000,
+      "price": 500000,
       "oldPrice": null,
       "discountPct": null,
       "group": null,
@@ -833,6 +819,20 @@
       "regulatoryCode": null,
       "ussd": "*99*3*5#",
       "note": "رومینگ ترکیه"
+    },
+    {
+      "id": "aptel-20967",
+      "title": "عراق ۳۰۰ مگ ۳۰ روزه",
+      "kind": "roaming",
+      "gb": 0.293,
+      "days": 30,
+      "price": 250000,
+      "oldPrice": null,
+      "discountPct": null,
+      "group": null,
+      "regulatoryCode": null,
+      "ussd": "*99*3*5*2#",
+      "note": "رومینگ عراق"
     }
   ],
   "excluded": []
