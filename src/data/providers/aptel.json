@@ -16,12 +16,12 @@
   "source": {
     "kind": "api",
     "endpoint": "GET www.aptel.ir/api/ep/query?scope=public",
-    "fetchedAt": "2026-12-24T10:23:19.594Z",
+    "fetchedAt": "2026-12-25T10:32:04.012Z",
     "parts": {
       "public": {
         "kind": "api",
         "endpoint": "GET www.aptel.ir/api/ep/query?scope=public (کاتالوگ عمومی، بدون ورود)",
-        "fetchedAt": "2026-12-24T10:23:19.594Z"
+        "fetchedAt": "2026-12-25T10:32:04.012Z"
       },
       "portal": {
         "kind": "har",
