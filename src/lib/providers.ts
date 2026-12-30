@@ -77,6 +77,7 @@ export interface ProviderDoc {
     endpoint: string;
     fetchedAt: string;
     fridayDiscountIds?: string[];
+    fridayDiscountPct?: number;
     parts?: Record<string, { kind: string; endpoint: string; fetchedAt: string }>;
   };
   prices: { unit: string; includesTax: boolean; apiUnit?: string };
@@ -262,8 +263,8 @@ export interface Row extends DerivedPkg {
   t?: number;
 }
 
-/** Samantel Friday ("جمعه") 40% discount applies on payment.samantel.ir/package after entering a Samantel number. */
-export const SAMANTEL_FRIDAY_DISCOUNT_PCT = 40;
+/** Samantel Friday ("جمعه") discount applies on payment.samantel.ir/package after entering a Samantel number. */
+export const SAMANTEL_FRIDAY_DISCOUNT_PCT = DOCS.samantel?.source?.fridayDiscountPct ?? 40;
 const SAMANTEL_FRIDAY_FALLBACK_IDS = [
   "350",  // 1d 1GB
   "351",  // 7d 1GB
@@ -287,7 +288,7 @@ export const SAMANTEL_FRIDAY_COUNT = (DOCS.samantel?.packages ?? []).filter((p) 
   SAMANTEL_FRIDAY_DISCOUNT_IDS.has(p.id),
 ).length;
 export const SAMANTEL_FRIDAY_NOTE =
-  "تخفیف ۴۰٪ جمعه (پس از وارد کردن شماره در صفحه خرید سامانتل)";
+  `تخفیف ${String(SAMANTEL_FRIDAY_DISCOUNT_PCT).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])}٪ جمعه (پس از وارد کردن شماره در صفحه خرید سامانتل)`;
 
 export function isTehranFriday(date: Date = new Date()): boolean {
   try {
@@ -313,24 +314,22 @@ export function allPackages(opts?: { samantelFriday?: boolean }): DerivedPkg[] {
       let pkgDiscountPct = p.discountPct;
       let pkgNote = p.note;
 
-      if (
-        e.key === "samantel" &&
-        SAMANTEL_FRIDAY_DISCOUNT_IDS.has(p.id) &&
-        p.price > 0
-      ) {
-        if (opts?.samantelFriday) {
+      if (e.key === "samantel" && p.price > 0) {
+        if (opts?.samantelFriday && SAMANTEL_FRIDAY_DISCOUNT_IDS.has(p.id)) {
           if (p.discountPct == null) {
             pkgOldPrice = p.oldPrice && p.oldPrice > p.price ? p.oldPrice : p.price;
             pkgPrice = Math.round(p.price * (1 - SAMANTEL_FRIDAY_DISCOUNT_PCT / 100));
             pkgDiscountPct = SAMANTEL_FRIDAY_DISCOUNT_PCT;
             pkgNote = p.note ? `${p.note} · ${SAMANTEL_FRIDAY_NOTE}` : SAMANTEL_FRIDAY_NOTE;
-          } else if (p.discountPct === SAMANTEL_FRIDAY_DISCOUNT_PCT && p.oldPrice != null) {
+          } else if (p.discountPct > 0 && p.oldPrice != null) {
             pkgNote = p.note
               ? (p.note.includes(SAMANTEL_FRIDAY_NOTE) ? p.note : `${p.note} · ${SAMANTEL_FRIDAY_NOTE}`)
               : SAMANTEL_FRIDAY_NOTE;
           }
         } else if (
-          p.discountPct === SAMANTEL_FRIDAY_DISCOUNT_PCT &&
+          !opts?.samantelFriday &&
+          p.discountPct != null &&
+          p.discountPct > 0 &&
           p.oldPrice != null &&
           p.oldPrice > p.price &&
           isTehranFriday(new Date(e.doc.source.fetchedAt))

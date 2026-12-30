@@ -326,11 +326,15 @@ async function fetchSamantel() {
   packages.sort((a, b) => (a.price / a.gb) - (b.price / b.gb));
 
   const now = new Date();
-  const activeIds = new Set(packages.map((p) => p.id));
+  const discountedToday = isTehranFriday(now)
+    ? packages.filter((p) => p.discountPct != null && p.discountPct > 0 && p.oldPrice != null && p.oldPrice > p.price)
+    : [];
   const fridayDiscountIds = isTehranFriday(now)
-    ? packages.filter((p) => p.discountPct != null && p.discountPct > 0 && p.oldPrice != null && p.oldPrice > p.price).map((p) => p.id)
-    : (Array.isArray(prev?.source?.fridayDiscountIds) ? prev.source.fridayDiscountIds : SAMANTEL_FRIDAY_FALLBACK_IDS)
-        .filter((id) => activeIds.has(id));
+    ? discountedToday.map((p) => p.id)
+    : (Array.isArray(prev?.source?.fridayDiscountIds) ? prev.source.fridayDiscountIds : SAMANTEL_FRIDAY_FALLBACK_IDS);
+  const fridayDiscountPct = discountedToday.length
+    ? (discountedToday[0].discountPct ?? 40)
+    : (typeof prev?.source?.fridayDiscountPct === 'number' ? prev.source.fridayDiscountPct : 40);
 
   await writeProvider('samantel', {
     schema: 2,
@@ -344,6 +348,7 @@ async function fetchSamantel() {
       endpoint: 'POST /api/mediator/samantel/ (getpackagebyproduct, productId=1)',
       fetchedAt: now.toISOString(),
       fridayDiscountIds,
+      fridayDiscountPct,
     },
     prices: { unit: 'toman', includesTax: false },
     packages, excluded,

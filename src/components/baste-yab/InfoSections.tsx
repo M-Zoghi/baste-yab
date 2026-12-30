@@ -17,6 +17,7 @@ import {
   ENTRIES,
   APTEL_PORTAL_PAGE,
   SAMANTEL_FRIDAY_COUNT,
+  SAMANTEL_FRIDAY_DISCOUNT_PCT,
   STALE_WARN_DAYS,
   faAgeDays,
   faDate,
@@ -134,7 +135,7 @@ export function OperatorNoticesSection({
                   style={{ backgroundColor: samantelEntry.accent }}
                 />
                 <h3 className="text-[13.5px] font-bold text-foreground">
-                  {samantelEntry.nameFa} — تخفیف ۴۰٪ جمعه‌ها
+                  {samantelEntry.nameFa} — تخفیف {faDigits(SAMANTEL_FRIDAY_DISCOUNT_PCT)}٪ جمعه‌ها
                 </h3>
               </div>
               <span
@@ -144,19 +145,19 @@ export function OperatorNoticesSection({
                     : "bg-muted text-muted-foreground"
                 }`}
               >
-                {isFriday ? "امروز جمعه · تخفیف ۴۰٪ فعال" : "فقط روزهای جمعه"}
+                {isFriday ? `امروز جمعه · تخفیف ${faDigits(SAMANTEL_FRIDAY_DISCOUNT_PCT)}٪ فعال` : "فقط روزهای جمعه"}
               </span>
             </div>
 
             <p className="mt-2 text-muted-foreground">
               در روزهای <strong className="text-foreground">جمعه</strong> (به وقت تهران)،{" "}
               {faDigits(SAMANTEL_FRIDAY_COUNT)} بستهٔ عمومی سامانتل با{" "}
-              <strong className="text-foreground">۴۰٪ تخفیف</strong> عرضه می‌شوند؛
+              <strong className="text-foreground">{faDigits(SAMANTEL_FRIDAY_DISCOUNT_PCT)}٪ تخفیف</strong> عرضه می‌شوند؛
               بسته‌یاب در روزهای جمعه این قیمت‌های تخفیف‌خورده را به‌صورت خودکار محاسبه و رتبه‌بندی
               می‌کند. در صفحهٔ خرید سامانتل (<span className="font-mono">payment.samantel.ir/package</span>)
               قبل از وارد کردن شماره ممکن است قیمت عادی نمایش داده شود و بلافاصله{" "}
               <strong className="text-foreground">پس از وارد کردن شمارهٔ سامانتل</strong> قیمت
-              با ۴۰٪ تخفیف اعمال خواهد شد.
+              با {faDigits(SAMANTEL_FRIDAY_DISCOUNT_PCT)}٪ تخفیف اعمال خواهد شد.
             </p>
 
             <div className="mt-auto pt-3">
