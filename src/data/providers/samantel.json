@@ -16,7 +16,7 @@
   "source": {
     "kind": "api",
     "endpoint": "POST /api/mediator/samantel/ (getpackagebyproduct, productId=1)",
-    "fetchedAt": "2026-12-29T10:58:05.794Z"
+    "fetchedAt": "2026-12-30T10:45:27.034Z"
   },
   "prices": {
     "unit": "toman",
@@ -136,20 +136,6 @@
       "note": null
     },
     {
-      "id": "407",
-      "title": "۹۰ روزه، ۱۵گیگابایت",
-      "kind": "internet",
-      "gb": 15,
-      "days": 90,
-      "price": 160000,
-      "oldPrice": null,
-      "discountPct": null,
-      "group": "بسته ‌های عمومی",
-      "regulatoryCode": "535264268009",
-      "ussd": null,
-      "note": null
-    },
-    {
       "id": "849",
       "title": "نذر آب ۱",
       "kind": "internet",
@@ -164,16 +150,44 @@
       "note": null
     },
     {
-      "id": "397",
-      "title": "۶۰ روزه، ۱۰گیگابایت",
+      "id": "389",
+      "title": "۳۰ روزه، ۱۰گیگابایت",
       "kind": "internet",
       "gb": 10,
-      "days": 60,
+      "days": 30,
       "price": 110000,
       "oldPrice": null,
       "discountPct": null,
       "group": "بسته ‌های عمومی",
-      "regulatoryCode": "535264268007",
+      "regulatoryCode": "535264268005",
+      "ussd": null,
+      "note": null
+    },
+    {
+      "id": "631",
+      "title": "۳۰ روزه، ۲۰ گیگابایت",
+      "kind": "internet",
+      "gb": 20,
+      "days": 30,
+      "price": 220000,
+      "oldPrice": null,
+      "discountPct": null,
+      "group": "بسته ‌های عمومی",
+      "regulatoryCode": "535264268006",
+      "ussd": null,
+      "note": null
+    },
+    {
+      "id": "407",
+      "title": "۹۰ روزه، ۱۵گیگابایت",
+      "kind": "internet",
+      "gb": 15,
+      "days": 90,
+      "price": 167000,
+      "oldPrice": null,
+      "discountPct": null,
+      "group": "بسته ‌های عمومی",
+      "regulatoryCode": "535264268009",
       "ussd": null,
       "note": null
     },
@@ -206,30 +220,30 @@
       "note": null
     },
     {
-      "id": "389",
-      "title": "۳۰ روزه، ۱۰گیگابایت",
+      "id": "385",
+      "title": "۳۰ روزه، ۸گیگابایت",
       "kind": "internet",
-      "gb": 10,
+      "gb": 8,
       "days": 30,
-      "price": 147000,
+      "price": 92000,
       "oldPrice": null,
       "discountPct": null,
       "group": "بسته ‌های عمومی",
-      "regulatoryCode": "535264268005",
+      "regulatoryCode": "535264268003",
       "ussd": null,
       "note": null
     },
     {
-      "id": "631",
-      "title": "۳۰ روزه، ۲۰ گیگابایت",
+      "id": "397",
+      "title": "۶۰ روزه، ۱۰گیگابایت",
       "kind": "internet",
-      "gb": 20,
-      "days": 30,
-      "price": 294000,
+      "gb": 10,
+      "days": 60,
+      "price": 115000,
       "oldPrice": null,
       "discountPct": null,
       "group": "بسته ‌های عمومی",
-      "regulatoryCode": "535264268006",
+      "regulatoryCode": "535264268007",
       "ussd": null,
       "note": null
     },
@@ -244,20 +258,6 @@
       "discountPct": null,
       "group": "بسته ‌های عمومی",
       "regulatoryCode": "535264268002",
-      "ussd": null,
-      "note": null
-    },
-    {
-      "id": "385",
-      "title": "۳۰ روزه، ۸گیگابایت",
-      "kind": "internet",
-      "gb": 8,
-      "days": 30,
-      "price": 118000,
-      "oldPrice": null,
-      "discountPct": null,
-      "group": "بسته ‌های عمومی",
-      "regulatoryCode": "535264268003",
       "ussd": null,
       "note": null
     },
