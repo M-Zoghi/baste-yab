@@ -76,6 +76,7 @@ export interface ProviderDoc {
     kind: string;
     endpoint: string;
     fetchedAt: string;
+    fridayDiscountIds?: string[];
     parts?: Record<string, { kind: string; endpoint: string; fetchedAt: string }>;
   };
   prices: { unit: string; includesTax: boolean; apiUnit?: string };
@@ -263,7 +264,7 @@ export interface Row extends DerivedPkg {
 
 /** Samantel Friday ("جمعه") 40% discount applies on payment.samantel.ir/package after entering a Samantel number. */
 export const SAMANTEL_FRIDAY_DISCOUNT_PCT = 40;
-export const SAMANTEL_FRIDAY_DISCOUNT_IDS = new Set<string>([
+const SAMANTEL_FRIDAY_FALLBACK_IDS = [
   "350",  // 1d 1GB
   "351",  // 7d 1GB
   "365",  // 14d 3GB
@@ -278,7 +279,13 @@ export const SAMANTEL_FRIDAY_DISCOUNT_IDS = new Set<string>([
   "424",  // 270d 72GB
   "618",  // 365d 80GB
   "1293", // 365d 400GB
-]);
+];
+export const SAMANTEL_FRIDAY_DISCOUNT_IDS = new Set<string>(
+  DOCS.samantel?.source?.fridayDiscountIds ?? SAMANTEL_FRIDAY_FALLBACK_IDS,
+);
+export const SAMANTEL_FRIDAY_COUNT = (DOCS.samantel?.packages ?? []).filter((p) =>
+  SAMANTEL_FRIDAY_DISCOUNT_IDS.has(p.id),
+).length;
 export const SAMANTEL_FRIDAY_NOTE =
   "تخفیف ۴۰٪ جمعه (پس از وارد کردن شماره در صفحه خرید سامانتل)";
 

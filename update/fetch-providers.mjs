@@ -248,7 +248,23 @@ function portalUnion(prevPacks, freshPacks, capturedAt, prevFallbackAt, label) {
 
 /* ─────────── samantel ─────────── */
 const SAMANTEL_STALE_DAYS = 14; // public API unreachable → keep the previous capture up to this age
+const SAMANTEL_FRIDAY_FALLBACK_IDS = [
+  '350', '351', '365', '379', '380', '397', '400',
+  '407', '412', '417', '429', '424', '618', '1293',
+];
+
+function isTehranFriday(date = new Date()) {
+  try {
+    return new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Asia/Tehran' }).format(date) === 'Fri';
+  } catch {
+    return new Date(date.getTime() + 210 * 60_000).getUTCDay() === 5;
+  }
+}
+
 async function fetchSamantel() {
+  let prev = null;
+  try { prev = JSON.parse(await readFile(path.join(DATA_DIR, 'samantel.json'), 'utf8')); } catch { /* none */ }
+
   const body = new URLSearchParams({ method: 'getpackagebyproduct', productId: '1' });
   let json;
   try {
@@ -271,15 +287,14 @@ async function fetchSamantel() {
   } catch (e) {
     /* public API unreachable from here (geo-block creep) → stale-keep, exactly
        like rightel/aptel: keep a recent capture, fail loudly past the window */
-    try {
-      const prev = JSON.parse(await readFile(path.join(DATA_DIR, 'samantel.json'), 'utf8'));
+    if (prev) {
       const ageDays = prev.source?.fetchedAt ? (Date.now() - Date.parse(prev.source.fetchedAt)) / 86400000 : Infinity;
       if (Number.isFinite(ageDays) && ageDays <= SAMANTEL_STALE_DAYS) {
         console.log(`• samantel: public API unreachable from here (${e.message}) — kept the ${prev.source.fetchedAt.slice(0, 10)} capture (${ageDays.toFixed(1)}d old ≤ ${SAMANTEL_STALE_DAYS}d)`);
         return;
       }
       console.log(`• samantel: capture is ${Number.isFinite(ageDays) ? ageDays.toFixed(1) : '?'}d old — refresh when payment.samantel.ir is reachable again`);
-    } catch { /* no previous file yet */ }
+    }
     throw e;
   }
   const RIAL = 10;
@@ -309,6 +324,14 @@ async function fetchSamantel() {
     });
   }
   packages.sort((a, b) => (a.price / a.gb) - (b.price / b.gb));
+
+  const now = new Date();
+  const activeIds = new Set(packages.map((p) => p.id));
+  const fridayDiscountIds = isTehranFriday(now)
+    ? packages.filter((p) => p.discountPct != null && p.discountPct > 0 && p.oldPrice != null && p.oldPrice > p.price).map((p) => p.id)
+    : (Array.isArray(prev?.source?.fridayDiscountIds) ? prev.source.fridayDiscountIds : SAMANTEL_FRIDAY_FALLBACK_IDS)
+        .filter((id) => activeIds.has(id));
+
   await writeProvider('samantel', {
     schema: 2,
     provider: {
@@ -316,7 +339,12 @@ async function fetchSamantel() {
       tech: 'اپراتور مجازی · 4G/5G · TD-LTE', regions: ['سراسری'], accent: '#EA5B0C', site: 'https://samantel.ir',
       buyUrl: 'https://payment.samantel.ir/package',
     },
-    source: { kind: 'api', endpoint: 'POST /api/mediator/samantel/ (getpackagebyproduct, productId=1)', fetchedAt: new Date().toISOString() },
+    source: {
+      kind: 'api',
+      endpoint: 'POST /api/mediator/samantel/ (getpackagebyproduct, productId=1)',
+      fetchedAt: now.toISOString(),
+      fridayDiscountIds,
+    },
     prices: { unit: 'toman', includesTax: false },
     packages, excluded,
   });

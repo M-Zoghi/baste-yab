@@ -16,7 +16,23 @@
   "source": {
     "kind": "api",
     "endpoint": "POST /api/mediator/samantel/ (getpackagebyproduct, productId=1)",
-    "fetchedAt": "2026-12-30T10:45:27.034Z"
+    "fetchedAt": "2026-12-30T20:33:14.437Z",
+    "fridayDiscountIds": [
+      "350",
+      "351",
+      "365",
+      "379",
+      "380",
+      "397",
+      "400",
+      "407",
+      "412",
+      "417",
+      "429",
+      "424",
+      "618",
+      "1293"
+    ]
   },
   "prices": {
     "unit": "toman",

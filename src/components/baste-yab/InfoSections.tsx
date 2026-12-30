@@ -16,6 +16,7 @@ import { useCopyWithToast } from "@/hooks/use-copy-toast";
 import {
   ENTRIES,
   APTEL_PORTAL_PAGE,
+  SAMANTEL_FRIDAY_COUNT,
   STALE_WARN_DAYS,
   faAgeDays,
   faDate,
@@ -50,7 +51,7 @@ export function OperatorNoticesSection({
   const irancellEntry = entries.find((e) => e.key === "irancell");
   const samantelEntry = entries.find((e) => e.key === "samantel");
 
-  if (!aptelEntry && !mciEntry && !irancellEntry && !samantelEntry) return null;
+  if (!aptelEntry && !mciEntry && !irancellEntry && !(samantelEntry && SAMANTEL_FRIDAY_COUNT > 0)) return null;
 
   return (
     <section id="notices" aria-label="نکات و هشدارهای اپراتورها" className="mt-8 space-y-3">
@@ -120,7 +121,7 @@ export function OperatorNoticesSection({
           </article>
         )}
 
-        {samantelEntry && (
+        {samantelEntry && SAMANTEL_FRIDAY_COUNT > 0 && (
           <article
             className={`flex flex-col rounded-xl border bg-card p-4 shadow-xs text-xs leading-6 ${
               isFriday ? "border-primary/45" : "border-border"
@@ -148,8 +149,9 @@ export function OperatorNoticesSection({
             </div>
 
             <p className="mt-2 text-muted-foreground">
-              در روزهای <strong className="text-foreground">جمعه</strong> (به وقت تهران)، ۱۴ بستهٔ
-              عمومی سامانتل با <strong className="text-foreground">۴۰٪ تخفیف</strong> عرضه می‌شوند؛
+              در روزهای <strong className="text-foreground">جمعه</strong> (به وقت تهران)،{" "}
+              {faDigits(SAMANTEL_FRIDAY_COUNT)} بستهٔ عمومی سامانتل با{" "}
+              <strong className="text-foreground">۴۰٪ تخفیف</strong> عرضه می‌شوند؛
               بسته‌یاب در روزهای جمعه این قیمت‌های تخفیف‌خورده را به‌صورت خودکار محاسبه و رتبه‌بندی
               می‌کند. در صفحهٔ خرید سامانتل (<span className="font-mono">payment.samantel.ir/package</span>)
               قبل از وارد کردن شماره ممکن است قیمت عادی نمایش داده شود و بلافاصله{" "}

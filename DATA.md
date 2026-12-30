@@ -8,7 +8,7 @@
 
 | اپراتور | دسته | وضعیت بروزرسانی | تعداد بسته (فعال / حذف‌شده) | منبع فعلی | نیاز به اقدام |
 |---|---|---|---|---|---|
-| سامانتل | همراه (اپراتور مجازی) | ✅ خودکار روزانه | ۲۷ فعال / ۷ حذف‌شده (غیرحجمی) | `POST payment.samantel.ir/api/mediator/samantel/` (`getpackagebyproduct`) | — |
+| سامانتل | همراه (اپراتور مجازی) | ✅ خودکار روزانه | ۲۵ فعال / ۷ حذف‌شده (غیرحجمی) | `POST payment.samantel.ir/api/mediator/samantel/` (`getpackagebyproduct`) | — |
 | آپتل | همراه (اپراتور مجازی) | ✅ خودکار روزانه (عمومی) + 🔶 دستی (اپ/پنل «آپتل من») | ۵۵ فعال (۵۱ عمومی + ۴ اختصاصی اپ با برچسب «فروش فقط از اپ آپتل من / my.aptel.ir») / ۰ حذف‌شده + ۱ هدیه‌ی نصب در `personalized` | اصلی: `GET www.aptel.ir/api/ep/query?scope=public` · اپ/پنل: `services.negintel.com` (فقط HAR) | بخش اپ: `--input my.aptel.ir.har` |
 | همراه اول | همراه | ✅ جایگزین خودکار + 🔶 دستی (فروشگاه + پنل) | ۷۳ فعال (فروشگاه ۴۸ + پنل ۲۵؛ برچسب «فروش فقط از اپ همراه من / my.mci.ir») / ۰ حذف‌شده | اصلی: `GET shop.mci.ir/api/search/v1/products?category=19` + `GET my.mci.ir/api/unit/v1/customer/units/normal/internet` · جایگزین: `GET mci.ir/internet-plans` (۳۰ بسته) | بروزرسانی با `npm run update:iran` یا HAR تازه از داخل ایران |
 | ایرانسل | همراه | ✅ خودکار روزانه (وب‌سایت) + 🔶 دستی (اپ با ورود) | ۹۳ فعال (وب‌سایت ۳۹ + اپ ۵۴؛ برچسب «فروش فقط از اپ ایرانسل من / my.irancell.ir») / ۹ حذف‌شده (تعرفه آزاد و اشتراک هرگیگ) | اصلی: `GET irancell.ir/e/products/5e16bf95d11fd7209ba56b20` + `GET my.irancell.ir/api/catalog/v2/offers` (اپ) | فقط بخش اپ: `--input my.irancell.ir.har` (نیازمند ورود، قابل ضبط از همه‌جا) |
