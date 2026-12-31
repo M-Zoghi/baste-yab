@@ -16,7 +16,7 @@
   "source": {
     "kind": "api",
     "endpoint": "POST /api/mediator/samantel/ (getpackagebyproduct, productId=1)",
-    "fetchedAt": "2026-12-30T20:44:38.321Z",
+    "fetchedAt": "2026-12-31T10:55:16.210Z",
     "fridayDiscountIds": [
       "350",
       "351",
